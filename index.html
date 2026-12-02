@@ -164,6 +164,33 @@ td.n{text-align:right;white-space:nowrap}
 .cta p{margin:0 0 6px;font-size:13px;color:var(--soft);text-align:center}
 .cta .btn{min-height:46px;font-size:16px;margin-top:8px}
 a.tel{color:var(--teal);white-space:nowrap}
+/* ===== 大字版（老花友善） ===== */
+body{font-size:19px;line-height:1.5}
+h1{font-size:44px}h2{font-size:30px}h3{font-size:22px;margin:14px 0 6px}h3 .ico{width:26px;height:26px}
+.sub{font-size:17px}.note{font-size:16px}.tag{font-size:16px;padding:3px 11px}
+.lbl{font-size:16px}.tbtn{font-size:18px;min-height:46px}.tbtn .ico{width:24px;height:24px}
+.chips a{font-size:19px;min-height:46px}
+.bot a{font-size:18px;min-height:52px}
+.big{font-size:25px}.cover .date{font-size:20px}.btn{font-size:21px;min-height:58px}.hint{font-size:16px}
+.tile{font-size:19px;min-height:58px}.tile .ico{width:26px;height:26px}
+.dtile{min-height:96px}.dtile b{font-size:22px}.dtile i{font-size:15px}.dtile span{font-size:17px}
+ul.ck li{font-size:19px;padding:8px 0}ul.ck small{font-size:16px}ul.ck input{width:26px;height:26px}
+table{font-size:18px}th{font-size:16px}
+.wx b{font-size:24px}.wx span{font-size:16px}
+.bar{font-size:18px;grid-template-columns:3.4em minmax(0,1fr)}.bar .tr{height:26px}.bar .tr em{font-size:15px;line-height:26px}.scale{font-size:14px;padding-left:4em}
+.layers div{font-size:16px}
+.step b{font-size:20px}.step p{font-size:17px}.doc{font-size:16px}.arrow{font-size:16px}
+.legend div{font-size:17px}.nolist div{font-size:17px}.nolist .ico{width:20px;height:20px}
+.dnum{width:68px;height:68px}.dnum b{font-size:26px}.dnum span{font-size:13px}
+.tl b{font-size:20px}.tl p{font-size:16px}.tl .t{font-size:16px}.tl .dot{width:38px;height:38px}.tl li{grid-template-columns:38px minmax(0,1fr)}.tl:before{left:18px}.tl .dot .ico{width:21px;height:21px}
+.walk{font-size:16px}.walk .ft i{width:15px;height:15px}
+.tips li{font-size:19px;margin:6px 0}
+.dgrid a{min-height:56px}.dgrid a b{font-size:19px}.dgrid a i{font-size:13px}.cta p{font-size:16px}
+.hub b{font-size:24px}.hub i{font-size:17px}.hub em{font-size:18px}
+.backhub{font-size:18px;min-height:48px}.tick{font-size:18px}.tbox{width:24px;height:24px}.tbox:after{left:6px;top:6px;width:11px;height:6px}
+.fab b{font-size:16px}.fab span{width:62px;height:62px}
+.inbtn{font-size:19px;min-height:52px}
+.ico{width:24px;height:24px}
 /* print (PDF) */
 @media print{
  @page{size:390px 844px;margin:0}
@@ -231,7 +258,7 @@ cover:`<svg viewBox="0 0 400 260" aria-hidden="true"><defs><linearGradient id="s
 
 /* ---------- map ---------- */
 const P={tw:[352,186,'往桃園',3],pvg:[338,60,'浦東機場',0],hsh:[322,80,'飯店',2],xc:[296,92,'新場古鎮',3],sh:[296,46,'上海外灘',3],sz:[186,40,'蘇州',0],bd:[70,62,'八都岕',3],wz:[170,112,'烏鎮',0],hz:[126,170,'杭州西湖',0],la:[78,184,'臨安',2],tm:[34,160,'天目山',1]};
-const lab=(k,on)=>{const[x,y,t,pos]=P[k];const a=pos===3?'end':pos===2?'start':'middle';const ly=pos===0?y-11:pos===1?y+20:y+5;const lx=pos===3?x-10:pos===2?x+9:x;return `<circle cx="${x}" cy="${y}" r="${on?6:4}" fill="${on?'var(--red)':'var(--page)'}" stroke="${on?'var(--red)':'var(--soft)'}" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${a}" font-size="${on?14:12}" fill="${on?'var(--ink)':'var(--soft)'}" font-weight="${on?700:400}" paint-order="stroke" stroke="var(--chip)" stroke-width="4">${t}</text>`};
+const lab=(k,on)=>{const[x,y,t,pos]=P[k];const a=pos===3?'end':pos===2?'start':'middle';const ly=pos===0?y-11:pos===1?y+20:y+5;const lx=pos===3?x-10:pos===2?x+9:x;return `<circle cx="${x}" cy="${y}" r="${on?6:4}" fill="${on?'var(--red)':'var(--page)'}" stroke="${on?'var(--red)':'var(--soft)'}" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${a}" font-size="${on?17:14}" fill="${on?'var(--ink)':'var(--soft)'}" font-weight="${on?700:400}" paint-order="stroke" stroke="var(--chip)" stroke-width="4">${t}</text>`};
 const map=(route,all)=>{
   const keys=Object.keys(P).filter(k=>k!=='tw');let path='';
   const legs=all?[['tw','pvg','hsh'],['hsh','hz','la'],['la','tm','bd','wz'],['wz','sz'],['sz','sh','hsh'],['hsh','xc','pvg','tw']]:[route];
@@ -246,28 +273,28 @@ const DAYS=[
 {d:1,date:'12/13',wk:'日',title:'出發！飛向上海',sub:'桃園 ✈ 上海浦東',art:'sh',route:['tw','pvg','hsh'],walk:1,wx:'上海 12°／5°',
  stops:[['plane','15:30','桃園機場 第二航廈集合','中國國際航空 團體櫃台'],['plane','17:50','CA196 起飛','飛行約 2 小時'],['spot','19:50','抵達上海浦東機場','出關、領行李、上車'],['bed','晚上','入住飯店休息','']],
  meals:['自理','自理','機上簡餐'],hotel:['上海浦東溫德姆花園酒店','021-20966333'],
- tips:['晚上 7 點多才落地，<b>晚餐是機上簡餐</b>，可帶點小餅乾。','下機約 5–8°C，<b>外套放隨身包</b>。','行動電源只能放隨身，最多 2 顆。']},
+ tips:['<b>晚餐是機上簡餐</b>，可帶小餅乾。','下機約 5–8°C，<b>外套放隨身包</b>。','行動電源放隨身，最多 2 顆。']},
 {d:2,date:'12/14',wk:'一',title:'杭州・九溪紅楓與西湖',sub:'上海 → 杭州（約 2.5 小時）',art:'hz',route:['hsh','hz','la'],walk:3,pole:true,wx:'杭州 11°／4°',
- stops:[['bus','早上','上海 → 杭州','車程約 2.5 小時'],['leaf','','九溪煙樹 賞紅楓','溪邊步道，落葉鋪路'],['boat','','船遊西湖',''],['spot','','VIP 登三潭印月島','島上園林'],['walk','','長橋・雙頭橋・柳浪聞鶯','湖邊平路散步'],['bed','晚上','入住臨安','']],
+ stops:[['leaf','早上','九溪煙樹 賞紅楓','從上海坐車約 2.5 小時'],['boat','','船遊西湖',''],['spot','','VIP 登三潭印月島','島上園林'],['walk','','長橋・雙頭橋・柳浪聞鶯','湖邊平路散步'],['bed','晚上','入住臨安','']],
  meals:['飯店','中式合菜','杭州本幫菜'],hotel:['臨安開元名庭酒店','0571-63668668'],
- tips:['早上車程長，<b>會暈車先吃藥</b>。','九溪步道有石頭、落葉，<b>濕了會滑</b>，可用登山杖。','西湖船上風大，<b>帽子圍巾</b>戴好。','<b>今晚先收好過夜包</b>（明天住烏鎮）。']},
+ tips:['早上車程長，<b>會暈車先吃藥</b>。','九溪步道<b>濕了會滑</b>，可用登山杖。','西湖船上風大，<b>帽子圍巾</b>戴好。','<b>今晚先收好過夜包</b>（明天住烏鎮）。']},
 {d:3,date:'12/15',wk:'二',title:'天目山銀杏・夜宿烏鎮',sub:'臨安 → 天目山 → 湖州 → 烏鎮',art:'tm',route:['la','tm','bd','wz'],walk:3,pole:true,bagNight:true,wx:'天目山 約6°／0°',
- stops:[['bus','早上','天目山（含景區車）','山區，比平地冷'],['leaf','','大樹王 銀杏巨木','古木步道，石階多'],['bus','','→ 湖州 約 2.5 小時',''],['leaf','','八都岕 十里銀杏長廊','山谷裡上萬棵古銀杏'],['bus','','→ 烏鎮 約 1.5 小時',''],['boat','傍晚','搖櫓船進烏鎮西柵','看水鄉夜景'],['bed','晚上','住烏鎮景區內客棧','']],
+ stops:[['bus','早上','天目山（含景區車）','山區，比平地冷'],['leaf','','大樹王 銀杏巨木','古木步道，石階多'],['leaf','','八都岕 十里銀杏長廊','坐車約 2.5 小時'],['boat','傍晚','搖櫓船進烏鎮西柵','坐車約 1.5 小時，看夜景'],['bed','晚上','住烏鎮景區內客棧','']],
  meals:['飯店','中式合菜','水巷逸風味'],hotel:['烏鎮通安客棧','0573-88731100'],
- tips:['<b>大行李可能無法一起下榻客棧</b>，請帶<a class="tel" href="#pack3">過夜包</a>。','天目山<b>比平地冷 4–5°C</b>，多穿一層。','大樹王石階多，<b>帶登山杖</b>；累了在下方等就好。','車程 4 小時以上，水和零食放身邊。','客棧房小<b>不能加床</b>，水邊夜晚很冷。'],
+ tips:['<b>大行李可能無法一起下榻客棧</b>，請帶<a class="tel" href="#pack3">過夜包</a>。','天目山<b>更冷</b>，多穿一層。','大樹王石階多，<b>帶登山杖</b>。','車程長，水和零食放身邊。','水邊夜晚很冷，多穿一件。'],
  bag:['睡衣、隔天衣物','牙刷牙膏、洗臉用品','每天吃的藥','充電器、行動電源','外套、帽子手套','登山杖']},
 {d:4,date:'12/16',wk:'三',title:'烏鎮早晨・蘇州留園',sub:'烏鎮 → 蘇州（約 1.5 小時）',art:'sz',route:['wz','sz'],walk:2,wx:'蘇州 11°／4°',
- stops:[['camera','早上','烏鎮西柵慢慢逛','三寸金蓮館・老郵局・靈水居・醬園'],['bus','','→ 蘇州 約 1.5 小時',''],['leaf','','留園賞楓','四大名園之一'],['boat','','搖櫓船遊古運河',''],['walk','傍晚','平江路歷史街區','小橋流水、小店茶館'],['bed','晚上','入住蘇州','']],
+ stops:[['camera','早上','烏鎮西柵慢慢逛','老郵局、醬園等景點'],['bus','','→ 蘇州 約 1.5 小時',''],['leaf','','留園賞楓','四大名園之一'],['boat','','搖櫓船遊古運河',''],['walk','傍晚','平江路歷史街區','小橋流水、小店茶館'],['bed','晚上','入住蘇州','']],
  meals:['客棧','昭明風味','蘇州菜＋大閘蟹'],hotel:['蘇州拉昆塔溫德姆酒店','0512-68718888'],
- tips:['離開客棧前，<b>過夜包帶上車</b>。','老郵局可買明信片、蓋老郵戳。','園林門檻、台階多，<b>看腳下</b>。','晚餐預計有<b>大閘蟹（公母各一）</b>。']},
+ tips:['離開客棧前，<b>過夜包帶上車</b>。','老郵局可買明信片、蓋老郵戳。','園林門檻、台階多，<b>看腳下</b>。','晚餐預計有<b>大閘蟹</b>。']},
 {d:5,date:'12/17',wk:'四',title:'天平山楓林・上海夜景',sub:'蘇州 → 上海（約 2 小時）',art:'tp',route:['sz','sh','hsh'],walk:3,pole:true,wx:'上海 12°／5°',
- stops:[['leaf','早上','天平山賞楓（含景區車）','滿山紅黃楓葉'],['temple','','寒山寺','「夜半鐘聲到客船」'],['bus','','→ 上海 約 2 小時',''],['walk','','新天地・石庫門','老房子街區'],['food','','城隍廟商圈','老字號點心'],['boat','晚上','船遊黃浦江','外灘夜景'],['bed','晚上','入住浦東飯店','']],
+ stops:[['leaf','早上','天平山賞楓（含景區車）',''],['temple','','寒山寺',''],['walk','','上海 新天地・石庫門','坐車約 2 小時'],['food','','城隍廟商圈',''],['boat','晚上','船遊黃浦江・外灘夜景',''],['bed','晚上','入住浦東飯店','']],
  meals:['飯店','川菜風味','上海菜風味'],hotel:['上海浦東溫德姆花園酒店','021-20966333'],
  tips:['天平山坡道石階多，<b>可帶登山杖</b>。','城隍廟人多，<b>包包背前面</b>。','黃浦江上風冷，<b>帽子手套戴上</b>。','<b>今晚收好行李</b>，明天中午搭機。']},
 {d:6,date:'12/18',wk:'五',title:'新場古鎮・回家',sub:'新場古鎮 → 浦東機場 ✈ 桃園',art:'xc',route:['hsh','xc','pvg','tw'],walk:1,wx:'上海 12°／5°',
  stops:[['walk','早上','新場古鎮','800 年的鹽業水鄉小鎮'],['bus','','→ 浦東機場','辦登機'],['plane','12:00','CA195 起飛',''],['home','14:00','抵達桃園機場','']],
  meals:['飯店','機上餐','自理'],hotel:['溫暖的家',''],
- tips:['12:00 的飛機，<b>早上較早出門</b>。','<b>肉乾、香腸、肉鬆等肉製品不能帶回台灣</b>，新鮮蔬果也不行。','<b>機上餐吃剩的不要帶下飛機</b>。','回程過關：大陸用台胞證、台灣用護照。<a class="inbtn" href="#customs">'+ic('id')+' 打開過海關小抄 ›</a>']}
+ tips:['12:00 的飛機，<b>早上較早出門</b>。','<b>肉製品、新鮮蔬果不能帶回台灣</b>。','<b>機上餐吃剩的不要帶下飛機</b>。','大陸用台胞證、台灣用護照。<a class="inbtn" href="#customs">'+ic('id')+' 打開過海關小抄 ›</a>']}
 ];
 const CARRY=[['證件夾','護照・台胞證'],['錢包','人民幣・卡'],['手機＋充電線',''],['行動電源','最多 2 顆'],['每天吃的藥','＋暈車藥'],['保暖外套','下機就穿'],['帽子圍巾手套',''],['折疊傘',''],['保溫杯',''],['面紙・濕紙巾',''],['口罩',''],['護唇膏・護手霜',''],['眼鏡・老花眼鏡',''],['小零食','長車程用']];
 const BIG=[['發熱衣 3–4 件',''],['毛衣／刷毛 2 件',''],['長褲 3 件',''],['厚襪子 6 雙',''],['貼身衣物 6 套',''],['睡衣',''],['好走鞋或拖鞋',''],['牙刷牙膏洗臉','飯店多不提供'],['洗髮沐浴小瓶',''],['乳液・面霜','暖氣很乾'],['暖暖包',''],['伸縮登山杖','只能託運'],['萬用轉接頭','必帶'],['塑膠袋・收納袋',''],['過夜包','Day 3 住烏鎮用']];
@@ -292,36 +319,36 @@ add('toc','目錄',`<h2>目錄</h2><p class="sub">點一下就翻到那一頁</p
 
 add('before','出發前 1/2',`<h2>出發前，在台灣先確認</h2><p class="sub">做完就打勾，手機會記住</p>
 <div class="card hl"><div class="row">${ic('plane')}<div><div class="big">12/13（日）15:30 集合</div>桃園機場 <b>第二航廈</b><br>中國國際航空 團體櫃台</div></div></div>
-<h3>${ic('id')}證件</h3>${ck([['護照效期到 2027/6/18 以後','要有 6 個月以上'],['台胞證（卡式）在效期內',''],['兩本證件放同一個證件夾','隨身帶，不放託運']])}
+<h3>${ic('id')}證件</h3>${ck([['護照效期到 2027/6/18 以後','要有 6 個月以上'],['台胞證（卡式）在效期內',''],['兩本證件放同一個證件夾','不放託運']])}
 <h3>${ic('money')}錢</h3>${ck([['團費尾款已付清',''],['小費 NT$1,800 現金','裝信封，交給領隊'],['換一些人民幣現金','付小費、足浴、零食']])}`,{fab:'before2',fabl:'還有下一頁'});
 
-add('before2','出發前 2/2',`<h3 style="margin-top:4px">${ic('phone')}手機</h3>${ck([['申辦漫遊或大陸可用上網卡','LINE、Google 才能用'],['手機清出照片空間','']])}
+add('before2','出發前 2/2',`<h3 style="margin-top:4px">${ic('phone')}手機</h3>${ck([['辦好漫遊或大陸上網卡','LINE、Google 才能用'],['手機清出照片空間','']])}
 <h3>${ic('shield')}保險・藥</h3>${ck([['自己選加旅平險＋海外突發疾病','團險醫療只有 20 萬'],['平常吃的藥多帶 2 天','放隨身包'],['暈車藥、腸胃藥、感冒藥、退燒藥','']])}
-<h3>${ic('suit')}行李規定</h3>${ck([['問旅行社託運限重幾公斤',''],['行動電源最多 2 顆、只放隨身','機上不能充電'],['登山杖放託運行李箱','不能帶上客艙']])}
+<h3>${ic('suit')}行李規定</h3>${ck([['問旅行社託運限重',''],['行動電源最多 2 顆、只放隨身','機上不能充電'],['登山杖放託運行李箱','不能帶上客艙']])}
 <div class="card"><div class="row">${ic('ban')}<div><b>不要帶</b>：政治敏感物品、新鮮水果、肉類食品</div></div></div>`);
 
 const TH=[['上海',5,12],['蘇州',4,11],['杭州',4,11],['烏鎮',3,10],['天目山',0,6],['台中',15,23]];
 const pct=v=>(v+2)/28*100;
-add('weather','天氣 1/2',`<h2>12 月中的江南：濕冷</h2><p class="sub">推估值，出發前 3 天再看一次預報</p>
+add('weather','天氣 1/2',`<h2>12 月中的江南：濕冷</h2><p class="sub">推估值，出發前再看預報</p>
 <div class="wx"><div><b>4–12°</b><span>平地氣溫</span></div><div><b>約70%</b><span>濕度</span></div><div><b>16:55</b><span>天黑</span></div></div>
 <h3>${ic('sun')}各地溫度（推估）</h3>
 <div class="card"><div class="therm">${TH.map(([c,a,b],i)=>`<div class="bar"><span>${c}</span><div class="tr"><i style="left:${pct(a)}%;width:${pct(b)-pct(a)}%;${i===5?'opacity:.4':''}"></i><em style="left:${pct(a)}%;${i===5?'color:var(--ink)':''}">${a}°–${b}°</em></div></div>`).join('')}</div><div class="scale"><span>-2°</span><span>12°</span><span>26°</span></div></div>
-<div class="card hl"><b>比台中冷 10 度左右</b>，加上濕氣重、水邊風大，體感更冷。</div>`,{fab:'weather2',fabl:'還有下一頁'});
+<div class="card hl"><b>比台中冷約 10 度</b>，濕冷、風大，體感更冷。</div>`,{fab:'weather2',fabl:'還有下一頁'});
 
 add('weather2','天氣 2/2',`<h3 style="margin-top:4px">${ic('coat')}洋蔥式穿法</h3>
-<div class="card"><div class="layers">${[['發熱衣','M6 18l8-6h20l8 6-5 6v34H11V24z'],['毛衣刷毛','M6 18l8-6h20l8 6-5 6v34H11V24zM14 30h20M14 38h20'],['羽絨外套','M4 18l9-8h22l9 8-4 8v34H8V26zM24 10v50M10 34h8M30 34h8'],['帽子圍巾','M10 30a14 14 0 0128 0zM8 30h32M14 40h20v6H14zM20 46v12']].map(([t,d])=>`<div><svg viewBox="0 0 48 64"><path d="${d}" fill="color-mix(in srgb,var(--gold) 35%,transparent)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>${t}</div>`).join('')}</div><p class="note">車上、室內有暖氣，一層層好穿脫；暖氣乾，記得擦乳液。</p></div>
+<div class="card"><div class="layers">${[['發熱衣','M6 18l8-6h20l8 6-5 6v34H11V24z'],['毛衣刷毛','M6 18l8-6h20l8 6-5 6v34H11V24zM14 30h20M14 38h20'],['羽絨外套','M4 18l9-8h22l9 8-4 8v34H8V26zM24 10v50M10 34h8M30 34h8'],['帽子圍巾','M10 30a14 14 0 0128 0zM8 30h32M14 40h20v6H14zM20 46v12']].map(([t,d])=>`<div><svg viewBox="0 0 48 64"><path d="${d}" fill="color-mix(in srgb,var(--gold) 35%,transparent)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>${t}</div>`).join('')}</div><p class="note">室內有暖氣，一層層好穿脫。</p></div>
 <h3>${ic('map')}要去的地方</h3>
 <table><tr><th>地方</th><th>地形</th><th>注意</th></tr><tr><td>天目山</td><td>山區步道</td><td>最冷、石階多</td></tr><tr><td>九溪・天平山</td><td>溪谷山坡</td><td>落葉石頭滑</td></tr><tr><td>烏鎮・新場</td><td>水鄉古鎮</td><td>風大、石板路</td></tr><tr><td>西湖・黃浦江</td><td>坐船</td><td>風很冷</td></tr></table>
-<div class="card"><div class="row">${ic('pole')}<div><b>建議帶 1 支伸縮登山杖</b><br><span class="note">Day 2、3、5 有坡道和石階，下坡比較穩。鞋子要好走、防滑，不穿新鞋。</span></div></div></div>`);
+<div class="card"><div class="row">${ic('pole')}<div><b>建議帶 1 支伸縮登山杖</b><br><span class="note">Day 2、3、5 石階多。鞋子要防滑、不穿新鞋。</span></div></div></div>`);
 
-add('packhub','行李清單',`<h2>行李清單</h2><p class="sub">總共有 3 大項要準備，點一項看清單</p>
+add('packhub','行李清單',`<h2>行李清單</h2><p class="sub">共 3 大項，點一項看清單</p>
 <a class="hub" href="#pack"><span class="hi">${ic('backpack')}</span><span><b>隨身包</b><i>帶上飛機、每天背著</i></span><em>${CARRY.length} 項 ›</em></a>
 <a class="hub" href="#pack2"><span class="hi">${ic('suit')}</span><span><b>大行李箱</b><i>託運，6 天的衣物用品</i></span><em>${BIG.length} 項 ›</em></a>
 <a class="hub" href="#pack3"><span class="hi">${ic('moon')}</span><span><b>Day 3 過夜包</b><i>住烏鎮那一晚用</i></span><em>${DAYS[2].bag.length} 項 ›</em></a>
-<div class="card" style="margin-top:14px"><div class="row">${ic('warn')}<div><b>行動電源只放隨身，登山杖只放託運</b><br><span class="note">液體超過 100ml 放託運，藥品建議放隨身。</span></div></div></div>`);
-add('pack','行李 1/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>隨身包</h2><p class="sub">帶上飛機、每天背著</p><p class="tick"><span class="tbox"></span>放進行李了，就在左邊方框打勾</p><div class="card">${ck(CARRY,true)}</div>`);
-add('pack2','行李 2/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>大行李箱（託運）</h2><p class="sub">依「濕冷・山區・水鄉」準備</p><p class="tick"><span class="tbox"></span>放進行李了，就在左邊方框打勾</p><div class="card">${ck(BIG,true)}</div>`);
-add('pack3','行李 3/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>Day 3 過夜包</h2><p class="sub">住烏鎮那晚，大行李可能無法一起下榻客棧；12/14 晚上先收好</p><p class="tick"><span class="tbox"></span>放進行李了，就在左邊方框打勾</p><div class="card hl">${ck(DAYS[2].bag,true)}</div>
+<div class="card" style="margin-top:14px"><div class="row">${ic('warn')}<div><b>行動電源只放隨身，登山杖只放託運</b><br><span class="note">液體超過 100ml 放託運。</span></div></div></div>`);
+add('pack','行李 1/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>隨身包</h2><p class="sub">帶上飛機、每天背著</p><p class="tick"><span class="tbox"></span>放進去了，就打勾</p><div class="card">${ck(CARRY,true)}</div>`);
+add('pack2','行李 2/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>大行李箱（託運）</h2><p class="sub">依「濕冷・山區・水鄉」準備</p><p class="tick"><span class="tbox"></span>放進去了，就打勾</p><div class="card">${ck(BIG,true)}</div>`);
+add('pack3','行李 3/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>Day 3 過夜包</h2><p class="sub">大行李可能無法一起下榻客棧，12/14 晚上先收好</p><p class="tick"><span class="tbox"></span>放進去了，就打勾</p><div class="card hl">${ck(DAYS[2].bag,true)}</div>
 <h3>${ic('suit')}隨身還是託運？</h3><table><tr><th>東西</th><th>隨身</th><th>託運</th></tr><tr><td>行動電源</td><td>可以</td><td>✕</td></tr><tr><td>登山杖</td><td>✕</td><td>可以</td></tr><tr><td>液體超過 100ml</td><td>✕</td><td>可以</td></tr><tr><td>藥品</td><td>建議</td><td>可以</td></tr></table>`);
 
 add('customs','海關 1/2',`<h2>過海關小抄</h2>
@@ -331,16 +358,16 @@ add('customs','海關 1/2',`<h2>過海關小抄</h2>
 <div class="arrow">↓ 飛行約 2 小時</div>
 <div class="step"><span class="no tb">2</span><div><b>浦東 入境</b><p>可能按指紋、拍照 → 領行李 → 海關</p><span class="doc tb">拿台胞證</span></div></div>
 <h3>${ic('home')}回程 12/18</h3>
-<div class="step"><span class="no tb">3</span><div><b>浦東 出境</b><p>報到託運 → 查驗 → 安檢（行動電源查很嚴）</p><span class="doc tb">拿台胞證</span></div></div>
+<div class="step"><span class="no tb">3</span><div><b>浦東 出境</b><p>報到託運 → 查驗 → 安檢</p><span class="doc tb">拿台胞證</span></div></div>
 <div class="arrow">↓ 飛行約 2 小時</div>
 <div class="step"><span class="no pp">4</span><div><b>桃園 入境</b><p>查驗 → 領行李 → 海關走綠線</p><span class="doc pp">拿護照</span></div></div>`,{fab:'customs2',fabl:'還有下一頁'});
 add('customs2','海關 2/2',`<h2>回台灣不能帶</h2>
 <div class="card hl"><b>豬肉製品：第 1 次罰 20 萬，第 2 次罰 100 萬</b>
 <div class="nolist" style="margin-top:8px">${['肉乾・肉鬆','香腸・火腿腸','含肉月餅糕點','肉包・水餃','機上餐剩的','新鮮蔬果'].map(t=>`<div>${ic('ban')}${t}</div>`).join('')}</div>
-<p class="note">買零食先看成分。不小心帶了，入境前丟棄置箱或主動申報。</p></div>
-<h3>${ic('warn')}小提醒</h3><div class="card"><ul class="tips"><li>證件放<b>同一個證件夾</b>，過完關馬上收好。</li><li>過關後<b>在出口等領隊</b>。</li><li>排隊時不拍照、不講電話。</li><li>不幫陌生人提行李、帶東西。</li></ul></div>`);
+<p class="note">不小心帶了，入境前丟棄置箱。</p></div>
+<h3>${ic('warn')}小提醒</h3><div class="card"><ul class="tips"><li>過完關，<b>證件馬上收好</b>。</li><li>過關後<b>在出口等領隊</b>。</li><li>排隊時不拍照、不講電話。</li><li>不幫陌生人提行李、帶東西。</li></ul></div>`);
 
-add('map','路線地圖',`<h2>六天路線一張圖</h2><p class="sub">顏色＝不同天，點日期看細節</p><div class="fig">${map(null,true)}</div>
+add('map','路線地圖',`<h2>六天路線一張圖</h2><p class="sub">顏色＝不同天，點日期看細節</p><p class="note">餐食與順序以領隊安排為準。</p><div class="fig">${map(null,true)}</div>
 <table><tr><th>天</th><th>路線</th></tr>${DAYS.map(x=>`<tr><td><a class="tel" href="#day${x.d}">D${x.d}</a></td><td>${x.sub.replace(/（.*）/,'')}</td></tr>`).join('')}</table>`);
 
 DAYS.forEach(x=>{
@@ -355,7 +382,6 @@ DAYS.forEach(x=>{
 <h3>${ic('food')}吃・住</h3>
 <table><tr><th>早餐</th><th>午餐</th><th>晚餐</th></tr><tr>${x.meals.map(m=>`<td>${m}</td>`).join('')}</tr></table>
 <div class="card"><div class="row">${ic('bed')}<div><b>${x.hotel[0]}</b>${x.hotel[1]?`<br>${tel(x.hotel[1])}`:''}</div></div></div>
-<p class="note">餐食與順序依領隊現場安排為準；楓葉銀杏顏色看天氣。</p>
 <div class="cta"><p>看其他天的行程</p><div class="dgrid">${DAYS.map(y=>`<a href="#day${y.d}" class="${y.d===x.d?'cur':''}"><b>D${y.d}</b><i>${y.date}</i></a>`).join('')}</div></div>`,{day:x.d,art:x.art});
 });
 
@@ -366,8 +392,8 @@ add('money','錢・小費',`<h2>錢・小費小抄</h2>
 <tr><td>足浴小費</td><td class="n">RMB 10</td><td>給按摩師</td></tr>
 <tr><td>行李小費</td><td class="n">RMB 5–10</td><td>飯店行李員</td></tr>
 <tr><td>床頭小費</td><td class="n">RMB 5–10</td><td>每晚，共 5 晚</td></tr></table>
-<div class="card"><div class="row">${ic('food')}<div><b>團費已包含</b><br><span class="note">機票、飯店、行程內餐食、門票、遊覽車、每天一瓶水。全程<b>不進購物站</b>。</span></div></div></div>
-<div class="card"><div class="row">${ic('money')}<div><b>付款</b><br><span class="note">大陸多用支付寶、微信支付；另帶一些人民幣現金給小費。</span></div></div></div>`);
+<div class="card"><div class="row">${ic('food')}<div><b>團費已包含</b><br><span class="note">機票、飯店、餐食、門票、車資。<b>不進購物站</b>。</span></div></div></div>
+<div class="card"><div class="row">${ic('money')}<div><b>付款</b><br><span class="note">用支付寶、微信支付；小費用現金。</span></div></div></div>`);
 
 add('contact','聯絡電話',`<h2>聯絡電話</h2>
 <div class="card hl"><div class="row">${ic('call')}<div><b>隨團 鄭錦鶴</b><br><a class="tel big" href="tel:0977176866">0977-176-866</a></div></div></div>
