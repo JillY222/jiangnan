@@ -90,6 +90,9 @@ h3 .ico{width:22px;height:22px;color:var(--red)}
 @media (prefers-reduced-motion:reduce){.fab span{animation:none}}
 @media print{.fab{bottom:74px}}
 .inbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin:8px 0 2px;border-radius:12px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 2px 0 color-mix(in srgb,var(--teal) 60%,#000)}
+.tick{display:flex;align-items:center;gap:8px;margin:8px 0 2px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--teal) 12%,var(--page));color:var(--teal);font-size:15px;font-weight:700}
+.tbox{width:20px;height:20px;border-radius:6px;background:var(--teal);flex:none;position:relative}
+.tbox:after{content:"";position:absolute;left:5px;top:5px;width:9px;height:5px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}
 /* checklist */
 ul.ck{list-style:none;margin:0;padding:0}
 ul.ck li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.35}
@@ -190,6 +193,7 @@ money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" 
 phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
 pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9 8l6 8"/>',
 shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+backpack:'<path d="M6 10a6 6 0 0112 0v9a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path d="M9.5 4.6V4a2.5 2.5 0 015 0v.6"/><rect x="8.5" y="14" width="7" height="5" rx="1.5"/><path d="M10 11h4M6 13H4.5M18 13h1.5"/>',
 bag:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 016 0v2M4 12h16"/>',
 suit:'<rect x="5" y="6" width="14" height="14" rx="2"/><path d="M9 6V3h6v3M9 10v7M15 10v7M8 20v1M16 20v1"/>',
 pole:'<path d="M14 3l-6 18M13 6h3M8 21h3"/><path d="M15 3l1-1"/>',
@@ -311,13 +315,13 @@ add('weather2','天氣 2/2',`<h3 style="margin-top:4px">${ic('coat')}洋蔥式�
 <div class="card"><div class="row">${ic('pole')}<div><b>建議帶 1 支伸縮登山杖</b><br><span class="note">Day 2、3、5 有坡道和石階，下坡比較穩。鞋子要好走、防滑，不穿新鞋。</span></div></div></div>`);
 
 add('packhub','行李清單',`<h2>行李清單</h2><p class="sub">總共有 3 大項要準備，點一項看清單</p>
-<a class="hub" href="#pack"><span class="hi">${ic('bag')}</span><span><b>隨身包</b><i>帶上飛機、每天背著</i></span><em>${CARRY.length} 項 ›</em></a>
+<a class="hub" href="#pack"><span class="hi">${ic('backpack')}</span><span><b>隨身包</b><i>帶上飛機、每天背著</i></span><em>${CARRY.length} 項 ›</em></a>
 <a class="hub" href="#pack2"><span class="hi">${ic('suit')}</span><span><b>大行李箱</b><i>託運，6 天的衣物用品</i></span><em>${BIG.length} 項 ›</em></a>
 <a class="hub" href="#pack3"><span class="hi">${ic('moon')}</span><span><b>Day 3 過夜包</b><i>住烏鎮那一晚用</i></span><em>${DAYS[2].bag.length} 項 ›</em></a>
 <div class="card" style="margin-top:14px"><div class="row">${ic('warn')}<div><b>行動電源只放隨身，登山杖只放託運</b><br><span class="note">液體超過 100ml 放託運，藥品建議放隨身。</span></div></div></div>`);
-add('pack','行李 1/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>隨身包</h2><p class="sub">帶上飛機、每天背著</p><div class="card">${ck(CARRY,true)}</div>`);
-add('pack2','行李 2/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>大行李箱（託運）</h2><p class="sub">依「濕冷・山區・水鄉」準備</p><div class="card">${ck(BIG,true)}</div>`);
-add('pack3','行李 3/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>Day 3 過夜包</h2><p class="sub">住烏鎮那晚，大行李可能無法一起下榻客棧；12/14 晚上先收好</p><div class="card hl">${ck(DAYS[2].bag,true)}</div>
+add('pack','行李 1/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>隨身包</h2><p class="sub">帶上飛機、每天背著</p><p class="tick"><span class="tbox"></span>放進行李了，就在左邊方框打勾</p><div class="card">${ck(CARRY,true)}</div>`);
+add('pack2','行李 2/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>大行李箱（託運）</h2><p class="sub">依「濕冷・山區・水鄉」準備</p><p class="tick"><span class="tbox"></span>放進行李了，就在左邊方框打勾</p><div class="card">${ck(BIG,true)}</div>`);
+add('pack3','行李 3/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>Day 3 過夜包</h2><p class="sub">住烏鎮那晚，大行李可能無法一起下榻客棧；12/14 晚上先收好</p><p class="tick"><span class="tbox"></span>放進行李了，就在左邊方框打勾</p><div class="card hl">${ck(DAYS[2].bag,true)}</div>
 <h3>${ic('suit')}隨身還是託運？</h3><table><tr><th>東西</th><th>隨身</th><th>託運</th></tr><tr><td>行動電源</td><td>可以</td><td>✕</td></tr><tr><td>登山杖</td><td>✕</td><td>可以</td></tr><tr><td>液體超過 100ml</td><td>✕</td><td>可以</td></tr><tr><td>藥品</td><td>建議</td><td>可以</td></tr></table>`);
 
 add('customs','海關 1/2',`<h2>過海關小抄</h2>
