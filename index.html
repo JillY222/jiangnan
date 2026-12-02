@@ -37,10 +37,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "LXGW WenKai TC","BiauK
 .top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 4px;position:relative;z-index:2}
 .tbtn{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--teal);text-decoration:none;font-size:15px;font-weight:700}
 .lbl{font-size:14px;color:var(--soft);white-space:nowrap}
-.chips{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:4px 14px 6px;position:relative;z-index:2}
+.chips{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:10px 14px 2px;position:relative;z-index:2}
 .chips a{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--page);color:var(--ink);text-decoration:none;font-size:15px;font-weight:700}
 .chips a.cur{background:var(--red);border-color:var(--red);color:#fff}
-.body{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 16px 10px;position:relative;z-index:1;-webkit-overflow-scrolling:touch}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 16px 10px;position:relative;z-index:1;-webkit-overflow-scrolling:touch}
 .bot{flex:none;display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:6px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--page);position:relative;z-index:2}
 .bot a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
 .bot a.home{background:var(--red);color:#fff;padding:0 14px;font-weight:700}
@@ -93,6 +93,18 @@ h3 .ico{width:22px;height:22px;color:var(--red)}
 .tick{display:flex;align-items:center;gap:8px;margin:8px 0 2px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--teal) 12%,var(--page));color:var(--teal);font-size:15px;font-weight:700}
 .tbox{width:20px;height:20px;border-radius:6px;background:var(--teal);flex:none;position:relative}
 .tbox:after{content:"";position:absolute;left:5px;top:5px;width:9px;height:5px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.tochead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.tochead h2{margin:0}
+#toc .dtile{min-height:80px;padding:6px 4px}#toc .dtiles{gap:7px;margin-top:6px}#toc .tiles{gap:7px;margin-top:9px!important}#toc .tile{min-height:50px;padding:8px 10px}
+.hotel{display:flex;align-items:center;gap:8px;padding:10px 12px}.hotel b{flex:1;font-size:19px;line-height:1.3}.hotel a.tel{font-size:19px;flex:none}
+.chips a{flex-direction:column;min-height:54px;line-height:1.1;gap:1px}.chips a b{font-size:19px}.chips a i{font-style:normal;font-size:14px;font-weight:400;color:var(--soft)}.chips a.cur i{color:#fff}
+.meta{align-items:center}.meta .walk{margin-left:2px}
+.eat{display:grid;gap:8px}
+.er{display:grid;grid-template-columns:46px auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px 6px 6px;border-radius:16px;background:var(--chip);border:1.5px solid var(--line)}
+.ei svg{width:46px;height:46px;display:block}
+.el{font-size:16px;color:var(--soft);white-space:nowrap}
+.er b{font-size:19px;line-height:1.3}
+.hv{grid-column:3/span 2;display:flex;flex-direction:column}.hv a.tel{font-size:18px;margin-top:1px}
+#toc .body{display:flex;flex-direction:column}.tocart{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:10px}.tocart svg{width:100%;height:100%;max-height:230px;display:block}
 /* checklist */
 ul.ck{list-style:none;margin:0;padding:0}
 ul.ck li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.35}
@@ -266,7 +278,7 @@ const map=(route,all)=>{
   legs.forEach((r,j)=>{let d='';r.forEach((k,i)=>{const[x,y]=P[k];if(!i){d+=`M${x} ${y}`}else{const[px,py]=P[r[i-1]];const mx=(px+x)/2+(py-y)*.18,my=(py+y)/2+(x-px)*.18;d+=` Q${mx} ${my} ${x} ${y}`}});
     path+=`<path class="route" d="${d}" fill="none" stroke="${all?cols[j]:'var(--red)'}" stroke-width="${all?2.5:3.5}" stroke-linecap="round"/>`});
   const on=new Set(all?keys:route);
-  return `<svg viewBox="0 0 370 210" role="img" aria-label="路線示意圖"><ellipse cx="138" cy="50" rx="46" ry="38" fill="color-mix(in srgb,var(--teal) 22%,transparent)"/><text x="134" y="54" text-anchor="middle" font-size="13" fill="var(--teal)">太湖</text><path d="M240 0c30 20 60 30 130 20" stroke="color-mix(in srgb,var(--teal) 40%,transparent)" stroke-width="8" fill="none"/><text x="350" y="14" text-anchor="end" font-size="11" fill="var(--teal)">長江口</text><path d="M362 30v180" stroke="color-mix(in srgb,var(--teal) 30%,transparent)" stroke-width="10"/><text x="10" y="204" font-size="11" fill="var(--soft)">簡易示意，非實際比例</text>${path}${keys.map(k=>lab(k,on.has(k))).join('')}${(all||route.includes('tw'))?lab('tw',true):''}</svg>`};
+  return `<svg viewBox="0 0 370 210" role="img" aria-label="路線示意圖"><ellipse cx="138" cy="50" rx="46" ry="38" fill="color-mix(in srgb,var(--teal) 22%,transparent)"/><text x="134" y="54" text-anchor="middle" font-size="13" fill="var(--teal)">太湖</text><path d="M240 0c30 20 60 30 130 20" stroke="color-mix(in srgb,var(--teal) 40%,transparent)" stroke-width="8" fill="none"/><text x="350" y="14" text-anchor="end" font-size="11" fill="var(--teal)">長江口</text><path d="M362 30v180" stroke="color-mix(in srgb,var(--teal) 30%,transparent)" stroke-width="10"/><text x="10" y="205" font-size="8.2" fill="var(--soft)">簡易示意，非實際比例</text>${path}${keys.map(k=>lab(k,on.has(k))).join('')}${(all||route.includes('tw'))?lab('tw',true):''}</svg>`};
 
 /* ---------- data ---------- */
 const DAYS=[
@@ -277,12 +289,12 @@ const DAYS=[
 {d:2,date:'12/14',wk:'一',title:'杭州・九溪紅楓與西湖',sub:'上海 → 杭州（約 2.5 小時）',art:'hz',route:['hsh','hz','la'],walk:3,pole:true,wx:'杭州 11°／4°',
  stops:[['leaf','早上','九溪煙樹 賞紅楓','從上海坐車約 2.5 小時'],['boat','','船遊西湖',''],['spot','','VIP 登三潭印月島','島上園林'],['walk','','長橋・雙頭橋・柳浪聞鶯','湖邊平路散步'],['bed','晚上','入住臨安','']],
  meals:['飯店','中式合菜','杭州本幫菜'],hotel:['臨安開元名庭酒店','0571-63668668'],
- tips:['早上車程長，<b>會暈車先吃藥</b>。','九溪步道<b>濕了會滑</b>，可用登山杖。','西湖船上風大，<b>帽子圍巾</b>戴好。','<b>今晚先收好過夜包</b>（明天住烏鎮）。']},
+ tips:['早上車程長，<b>會暈車先吃藥</b>。','九溪步道<b>濕了會滑</b>，可用登山杖。','西湖船上風大，<b>帽子圍巾</b>戴好。','<b>今晚先收好過夜包</b>（明天住烏鎮）。<a class="inbtn" href="#pack3">'+ic('moon')+' 打開過夜包清單 ›</a>']},
 {d:3,date:'12/15',wk:'二',title:'天目山銀杏・夜宿烏鎮',sub:'臨安 → 天目山 → 湖州 → 烏鎮',art:'tm',route:['la','tm','bd','wz'],walk:3,pole:true,bagNight:true,wx:'天目山 約6°／0°',
  stops:[['bus','早上','天目山（含景區車）','山區，比平地冷'],['leaf','','大樹王 銀杏巨木','古木步道，石階多'],['leaf','','八都岕 十里銀杏長廊','坐車約 2.5 小時'],['boat','傍晚','搖櫓船進烏鎮西柵','坐車約 1.5 小時，看夜景'],['bed','晚上','住烏鎮景區內客棧','']],
  meals:['飯店','中式合菜','水巷逸風味'],hotel:['烏鎮通安客棧','0573-88731100'],
  tips:['<b>大行李可能無法一起下榻客棧</b>，請帶<a class="tel" href="#pack3">過夜包</a>。','天目山<b>更冷</b>，多穿一層。','大樹王石階多，<b>帶登山杖</b>。','車程長，水和零食放身邊。','水邊夜晚很冷，多穿一件。'],
- bag:['睡衣、隔天衣物','牙刷牙膏、洗臉用品','每天吃的藥','充電器、行動電源','外套、帽子手套','登山杖']},
+ bag:['睡衣、隔天衣物','盥洗用品','每天吃的藥','充電器、行動電源','外套、帽子手套','登山杖']},
 {d:4,date:'12/16',wk:'三',title:'烏鎮早晨・蘇州留園',sub:'烏鎮 → 蘇州（約 1.5 小時）',art:'sz',route:['wz','sz'],walk:2,wx:'蘇州 11°／4°',
  stops:[['camera','早上','烏鎮西柵慢慢逛','老郵局、醬園等景點'],['bus','','→ 蘇州 約 1.5 小時',''],['leaf','','留園賞楓','四大名園之一'],['boat','','搖櫓船遊古運河',''],['walk','傍晚','平江路歷史街區','小橋流水、小店茶館'],['bed','晚上','入住蘇州','']],
  meals:['客棧','昭明風味','蘇州菜＋大閘蟹'],hotel:['蘇州拉昆塔溫德姆酒店','0512-68718888'],
@@ -299,6 +311,26 @@ const DAYS=[
 const CARRY=[['證件夾','護照・台胞證'],['錢包','人民幣・卡'],['手機＋充電線',''],['行動電源','最多 2 顆'],['每天吃的藥','＋暈車藥'],['保暖外套','下機就穿'],['帽子圍巾手套',''],['折疊傘',''],['保溫杯',''],['面紙・濕紙巾',''],['口罩',''],['護唇膏・護手霜',''],['眼鏡・老花眼鏡',''],['小零食','長車程用']];
 const BIG=[['發熱衣 3–4 件',''],['毛衣／刷毛 2 件',''],['長褲 3 件',''],['厚襪子 6 雙',''],['貼身衣物 6 套',''],['睡衣',''],['好走鞋或拖鞋',''],['牙刷牙膏洗臉','飯店多不提供'],['洗髮沐浴小瓶',''],['乳液・面霜','暖氣很乾'],['暖暖包',''],['伸縮登山杖','只能託運'],['萬用轉接頭','必帶'],['塑膠袋・收納袋',''],['過夜包','Day 3 住烏鎮用']];
 const HOT=[['12/13、12/17','上海浦東溫德姆花園酒店','021-20966333'],['12/14','臨安開元名庭酒店','0571-63668668'],['12/15','烏鎮通安客棧','0573-88731100'],['12/16','蘇州拉昆塔溫德姆酒店','0512-68718888']];
+const MEALI=[
+`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#f6d77a"/><path d="M13 27c-3-6 3-12 9-10 4-6 14-3 13 4 5 2 4 10-2 11-3 5-12 5-15 1-5 0-8-3-5-6z" fill="#fff"/><circle cx="25" cy="25" r="6" fill="#f2a516"/><circle cx="23" cy="23" r="1.6" fill="#fff" opacity=".8"/></svg>`,
+`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#bfe0da"/><path d="M11 24h26a13 13 0 01-26 0z" fill="#fff" stroke="#2f7f7a" stroke-width="2"/><path d="M14 24c1-5 5-7 10-7s9 2 10 7" fill="#fff"/><circle cx="19" cy="21" r="1.3" fill="#e9e3d6"/><circle cx="25" cy="19" r="1.3" fill="#e9e3d6"/><circle cx="29" cy="22" r="1.3" fill="#e9e3d6"/><path d="M30 8l-8 14M35 10l-9 13" stroke="#b5722c" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#f3c1b3"/><path d="M11 26h26a13 13 0 01-26 0z" fill="#fff" stroke="#c8462e" stroke-width="2"/><path d="M18 20c0-3 3-3 3-6M25 20c0-3 3-3 3-6" stroke="#c8462e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M38 9a6 6 0 11-6 8 5 5 0 006-8z" fill="#f6c25b"/></svg>`,
+`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#f3c1b3"/><ellipse cx="24" cy="28" rx="11" ry="8" fill="#e0603e"/><path d="M13 26l-6-5 3-5M35 26l6-5-3-5M15 32l-6 3M33 32l6 3" stroke="#e0603e" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 16l-2-3 4 0zM40 16l2-3-4 0z" fill="#e0603e"/><circle cx="20" cy="22" r="2.4" fill="#fff"/><circle cx="28" cy="22" r="2.4" fill="#fff"/><circle cx="20" cy="22" r="1.2" fill="#3b4248"/><circle cx="28" cy="22" r="1.2" fill="#3b4248"/><path d="M21 30q3 2 6 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#d8d3f0"/><path d="M10 24l14-12 14 12" fill="none" stroke="#5b4fa8" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 22v14h20V22" fill="#fff" stroke="#5b4fa8" stroke-width="2.2"/><rect x="21" y="27" width="6" height="9" rx="1" fill="#f6c25b"/><path d="M34 12a4 4 0 11-4 5 3 3 0 004-5z" fill="#f6c25b"/></svg>`];
+const TOCART=`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<rect x="0" y="0" width="400" height="230" rx="22" fill="#fdeedd"/>
+<circle cx="335" cy="48" r="24" fill="#f6c25b"/>
+<path d="M0 120c50-30 90-35 140-15s90 10 140-12 90-10 120 5v132H0z" fill="#cfe3d4"/>
+<path d="M30 150h70v40H30z" fill="#fff"/><path d="M22 152l43-30 43 30z" fill="#3b4248"/><rect x="42" y="162" width="12" height="16" rx="2" fill="#3b4248"/><rect x="72" y="162" width="12" height="12" rx="2" fill="#f2b33d"/>
+<path d="M290 140h80v50h-80z" fill="#fff"/><path d="M282 143l48-32 48 32z" fill="#3b4248"/><rect x="306" y="156" width="12" height="14" rx="2" fill="#f2b33d"/><rect x="340" y="156" width="12" height="20" rx="2" fill="#3b4248"/>
+<rect x="0" y="188" width="400" height="42" fill="#8cc4bc"/>
+<path d="M20 198c30-5 60 5 90 0s60-5 90 0 60 5 90 0 60-5 90 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>
+<path d="M130 190c15-58 125-58 140 0" stroke="#7a6255" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M150 190c12-38 88-38 100 0" stroke="#a08676" stroke-width="3" fill="none"/>
+<g transform="translate(240 206)"><path d="M-34 0h68l-10 11h-48z" fill="#7a6255"/><path d="M14 0l14-22" stroke="#7a6255" stroke-width="3" stroke-linecap="round"/><circle cx="-4" cy="-13" r="7" fill="#f7d2b8"/><path d="M-14 -15q10-12 20 0z" fill="#e7b14a"/><path d="M-10 -6h12v6h-12z" fill="#c8462e"/><circle cx="-6" cy="-13" r="1.2" fill="#3b4248"/><circle cx="-1" cy="-13" r="1.2" fill="#3b4248"/></g>
+<g transform="translate(120 112)"><rect x="-3" y="20" width="6" height="38" fill="#8a6a50"/><circle cx="0" cy="8" r="24" fill="#f2b33d"/><circle cx="-14" cy="20" r="14" fill="#f6c25b"/><circle cx="15" cy="18" r="15" fill="#e9a81f"/></g>
+<g transform="translate(205 98)"><rect x="-3" y="22" width="6" height="40" fill="#8a6a50"/><circle cx="0" cy="8" r="22" fill="#d8573a"/><circle cx="-15" cy="20" r="13" fill="#e8704f"/><circle cx="15" cy="20" r="14" fill="#c8462e"/></g>
+${[[60,60,20,1.1,'#c8462e'],[255,40,-15,.9,'#e9a81f'],[170,55,35,.8,'#d8573a'],[375,120,10,.9,'#f2b33d']].map(([x,y,r,k,c])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M0 -12 L3.5 -5 L9.5 -7 L6 0 L10.5 3.5 L3.5 3.5 L1.7 10.5 L0 6 L-1.7 10.5 L-3.5 3.5 L-10.5 3.5 L-6 0 L-9.5 -7 L-3.5 -5 Z" fill="${c}"/></g>`).join('')}
+</svg>`;
 const tel=n=>`<a class="tel" href="tel:+86${n.replace(/-/g,'').slice(1)}">${n}</a>`;
 let ckn=0;
 const ck=(items,two)=>`<ul class="ck${two?' two':''}">${items.map(it=>{const[a,b]=Array.isArray(it)?it:[it,''];const id='c'+(ckn++);return `<li><input type="checkbox" id="${id}"><label for="${id}">${a}${b?`<small>${b}</small>`:''}</label></li>`}).join('')}</ul>`;
@@ -309,13 +341,13 @@ const add=(id,label,html,o={})=>SC.push({id,label,html,...o});
 
 add('cover','',`<div class="cover"><p class="sub">隨身旅遊小書</p><h1>秋意江南<br>賞楓・銀杏・品蟹</h1><p class="date">2026・12/13（日）– 12/18（五）・6 天</p><div class="art">${ART.cover}</div><p class="sub" style="margin-top:8px">上海・杭州・湖州・烏鎮・蘇州</p><div class="btns"><a class="btn" href="#toc">${ic('list')} 打開目錄</a><a class="btn alt" href="#before">${ic('warn')} 先看出發前必做</a></div><p class="hint">左右滑動，或按下方按鈕翻頁</p></div>`,{nobar:true});
 
-add('toc','目錄',`<h2>目錄</h2><p class="sub">點一下就翻到那一頁</p>
+add('toc','目錄',`<div class="tochead"><h2>目錄</h2><p class="sub">點一下就翻到那一頁</p></div>
 <div class="dtiles">${DAYS.map(x=>`<a class="dtile" href="#day${x.d}"><b>Day ${x.d}</b><i>${x.date}（${x.wk}）</i><span>${x.title.split('・')[0].replace('！飛向上海','')}</span></a>`).join('')}</div>
 <div class="tiles" style="margin-top:12px">
 <a class="tile" href="#before">${ic('warn')}出發前必做</a><a class="tile" href="#weather">${ic('cloud')}天氣・穿搭</a>
 <a class="tile" href="#packhub">${ic('suit')}行李清單</a><a class="tile" href="#customs">${ic('id')}過海關小抄</a>
 <a class="tile" href="#map">${ic('map')}路線地圖</a><a class="tile" href="#money">${ic('money')}錢・小費</a>
-<a class="tile" href="#contact">${ic('call')}聯絡電話</a><a class="tile" href="#cover">${ic('home')}封面</a></div>`);
+<a class="tile" href="#contact">${ic('call')}聯絡電話</a><a class="tile" href="#cover">${ic('home')}封面</a></div><div class="tocart">${TOCART}</div>`);
 
 add('before','出發前 1/2',`<h2>出發前，在台灣先確認</h2><p class="sub">做完就打勾，手機會記住</p>
 <div class="card hl"><div class="row">${ic('plane')}<div><div class="big">12/13（日）15:30 集合</div>桃園機場 <b>第二航廈</b><br>中國國際航空 團體櫃台</div></div></div>
@@ -346,8 +378,8 @@ add('packhub','行李清單',`<h2>行李清單</h2><p class="sub">共 3 大項�
 <a class="hub" href="#pack2"><span class="hi">${ic('suit')}</span><span><b>大行李箱</b><i>託運，6 天的衣物用品</i></span><em>${BIG.length} 項 ›</em></a>
 <a class="hub" href="#pack3"><span class="hi">${ic('moon')}</span><span><b>Day 3 過夜包</b><i>住烏鎮那一晚用</i></span><em>${DAYS[2].bag.length} 項 ›</em></a>
 <div class="card" style="margin-top:14px"><div class="row">${ic('warn')}<div><b>行動電源只放隨身，登山杖只放託運</b><br><span class="note">液體超過 100ml 放託運。</span></div></div></div>`);
-add('pack','行李 1/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>隨身包</h2><p class="sub">帶上飛機、每天背著</p><p class="tick"><span class="tbox"></span>放進去了，就打勾</p><div class="card">${ck(CARRY,true)}</div>`);
-add('pack2','行李 2/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>大行李箱（託運）</h2><p class="sub">依「濕冷・山區・水鄉」準備</p><p class="tick"><span class="tbox"></span>放進去了，就打勾</p><div class="card">${ck(BIG,true)}</div>`);
+add('pack','行李 1/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><div class="tochead"><h2>隨身包</h2><p class="sub">帶上飛機、每天背著</p></div><p class="tick"><span class="tbox"></span>放進去了，就打勾</p><div class="card">${ck(CARRY,true)}</div>`);
+add('pack2','行李 2/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>大行李箱（託運）</h2><p class="tick"><span class="tbox"></span>放進去了，就打勾</p><div class="card">${ck(BIG,true)}</div>`);
 add('pack3','行李 3/3',`<a class="backhub" href="#packhub">‹ 行李清單總覽</a><h2>Day 3 過夜包</h2><p class="sub">大行李可能無法一起下榻客棧，12/14 晚上先收好</p><p class="tick"><span class="tbox"></span>放進去了，就打勾</p><div class="card hl">${ck(DAYS[2].bag,true)}</div>
 <h3>${ic('suit')}隨身還是託運？</h3><table><tr><th>東西</th><th>隨身</th><th>託運</th></tr><tr><td>行動電源</td><td>可以</td><td>✕</td></tr><tr><td>登山杖</td><td>✕</td><td>可以</td></tr><tr><td>液體超過 100ml</td><td>✕</td><td>可以</td></tr><tr><td>藥品</td><td>建議</td><td>可以</td></tr></table>`);
 
@@ -380,9 +412,8 @@ DAYS.forEach(x=>{
 <div class="card hl"><ul class="tips">${x.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
 
 <h3>${ic('food')}吃・住</h3>
-<table><tr><th>早餐</th><th>午餐</th><th>晚餐</th></tr><tr>${x.meals.map(m=>`<td>${m}</td>`).join('')}</tr></table>
-<div class="card"><div class="row">${ic('bed')}<div><b>${x.hotel[0]}</b>${x.hotel[1]?`<br>${tel(x.hotel[1])}`:''}</div></div></div>
-<div class="cta"><p>看其他天的行程</p><div class="dgrid">${DAYS.map(y=>`<a href="#day${y.d}" class="${y.d===x.d?'cur':''}"><b>D${y.d}</b><i>${y.date}</i></a>`).join('')}</div></div>`,{day:x.d,art:x.art});
+<div class="eat">${x.meals.map((m,k)=>`<div class="er"><span class="ei">${MEALI[/大閘蟹/.test(m)?3:k]}</span><span class="el">${['早餐','午餐','晚餐'][k]}</span><b>${m}</b></div>`).join('')}
+<div class="er"><span class="ei">${MEALI[4]}</span><span class="el">住宿</span><div class="hv"><b>${x.hotel[0]}</b>${x.hotel[1]?tel(x.hotel[1]):''}</div></div></div>`,{day:x.d,art:x.art});
 });
 
 add('money','錢・小費',`<h2>錢・小費小抄</h2>
@@ -409,8 +440,8 @@ const N=SC.length;
 const book=document.getElementById('book');
 book.innerHTML=SC.map((s,i)=>{
   const prev=SC[i-1],next=SC[i+1];
-  const chips=s.day?`<nav class="chips" aria-label="切換日期">${DAYS.map(y=>`<a href="#day${y.d}" class="${y.d===s.day?'cur':''}">D${y.d}</a>`).join('')}</nav>`:'';
-  const top=s.nobar?'':`<header class="top"><a class="tbtn" href="#toc">${ic('list')} 目錄</a><span class="lbl">${s.label}　${i+1}/${N}</span></header>${chips}`;
+  const chips=s.day?`<nav class="chips" aria-label="切換日期">${DAYS.map(y=>`<a href="#day${y.d}" class="${y.d===s.day?'cur':''}"><b>D${y.d}</b><i>${y.date}</i></a>`).join('')}</nav>`:'';
+  const top=s.nobar?'':chips;
   const bot=`<footer class="bot"><a href="#${prev?prev.id:''}" class="${prev?'':'ghost'}">‹ 上一頁</a><a class="home" href="#toc">回目錄</a><a href="#${next?next.id:''}" class="nx ${next?'':'ghost'}">下一頁 ›</a></footer>`;
   const fab=s.fab?`<a class="fab" href="#${s.fab}" aria-label="下一頁：${s.fabl||'注意事項'}"><span>›</span><b>${s.fabl||'注意事項'}</b></a>`:'';
   return `<section class="sc" id="${s.id}" data-i="${i}">${fab}${top}<div class="body">${s.html}</div>${bot}</section>`;
