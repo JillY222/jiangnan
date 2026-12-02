@@ -403,7 +403,14 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==
 let sx=0,sy=0;
 book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
-if(!window.PRINT)show();
+/* 超過 6 小時沒打開 → 回封面 */
+const LK='jn-last',SIX=6*3600*1000;
+const away=()=>{try{localStorage.setItem(LK,String(Date.now()))}catch(e){}};
+const back=()=>{let t=0;try{t=+localStorage.getItem(LK)||0}catch(e){}if(t&&Date.now()-t>SIX&&(location.hash||'#cover')!=='#cover'){location.hash='cover'}};
+document.addEventListener('visibilitychange',()=>{document.hidden?away():back()});
+window.addEventListener('pagehide',away);
+window.addEventListener('pageshow',e=>{if(e.persisted)back()});
+if(!window.PRINT){back();show()}
 /* offline */
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
