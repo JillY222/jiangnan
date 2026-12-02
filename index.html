@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>秋意江南隨身小書</title>
+<meta name="theme-color" content="#c8462e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="江南小書">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts/wenkai.css">
+<style>
+/*
+VOICE: 給長輩的旅行小冊子，溫柔、可愛、一眼就懂，字少圖多。
+IDEA: 手掌大小的旅遊手帳，一個手機畫面就是一頁，左右翻頁；上方是書籤式導覽。
+PICTURE: 每天一幅江南景點線稿當淡淡浮水印，加一張簡易路線地圖。
+COLOUR and TYPE: 楓紅、銀杏黃、運河青，粉牆白配黛瓦墨；霞鶩文楷（楷書風）。
+LAYOUT: 每頁固定一個畫面高，頂部導覽、中間內容、底部翻頁；超出時內容區自己捲動。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#efe9de,#111518);--page:light-dark(#fffdf8,#1d2327);--ink:light-dark(#2b3236,#ece6dc);--soft:light-dark(#6b7176,#a9a59d);
+--red:light-dark(#c8462e,#ef7a5f);--gold:light-dark(#d99a1e,#f2c25a);--teal:light-dark(#2f7f7a,#6cc3bb);--line:light-dark(#e8e0d2,#343c41);
+--chip:light-dark(#fbf3e4,#283035);--wm:light-dark(#2b3236,#ece6dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "LXGW WenKai TC","BiauKai","DFKai-SB","標楷體",serif;overflow:hidden;-webkit-text-size-adjust:100%}
+.book{max-width:480px;margin:0 auto;height:100%;position:relative;background:var(--page)}
+.sc{display:none;flex-direction:column;height:100dvh;height:100svh;position:relative;overflow:hidden;background:var(--page);padding-top:env(safe-area-inset-top)}
+.sc.on{display:flex}
+.wm{position:absolute;left:-10px;right:-10px;bottom:56px;height:52%;opacity:.1;pointer-events:none;color:var(--wm);z-index:0}
+.wm svg{width:100%;height:100%}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 4px;position:relative;z-index:2}
+.tbtn{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--teal);text-decoration:none;font-size:15px;font-weight:700}
+.lbl{font-size:14px;color:var(--soft);white-space:nowrap}
+.chips{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:4px 14px 6px;position:relative;z-index:2}
+.chips a{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--page);color:var(--ink);text-decoration:none;font-size:15px;font-weight:700}
+.chips a.cur{background:var(--red);border-color:var(--red);color:#fff}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 16px 10px;position:relative;z-index:1;-webkit-overflow-scrolling:touch}
+.bot{flex:none;display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:6px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--page);position:relative;z-index:2}
+.bot a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.bot a.home{background:var(--red);color:#fff;padding:0 14px;font-weight:700}
+.bot a.ghost{visibility:hidden}
+.bot .nx{background:var(--teal);color:#fff;font-weight:700}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font-size:40px;line-height:1.1;margin:4px 0 6px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:2px 0 4px;text-wrap:balance}
+h3{font-size:18px;margin:12px 0 6px;display:flex;align-items:center;gap:6px}
+h3 .ico{width:22px;height:22px;color:var(--red)}
+.sub{color:var(--soft);font-size:14px;margin:0}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--chip);color:var(--soft);white-space:nowrap}
+.tag.r{background:var(--red);color:#fff}.tag.g{background:var(--gold);color:#2b2b2b}.tag.t{background:var(--teal);color:#fff}
+.card{background:var(--page);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0}
+.card.hl{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--page))}
+.row{display:flex;gap:10px;align-items:flex-start}.row .ico{margin-top:2px;color:var(--teal)}
+.big{font-size:21px;font-weight:700;line-height:1.3}
+.note{font-size:13px;color:var(--soft);margin:4px 0}
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center;text-align:center;height:100%;padding:10px 4px}
+.cover .art svg{width:100%;height:auto;display:block}
+.cover .date{font-size:17px;color:var(--red);margin:2px 0 12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:var(--red);color:#fff;text-decoration:none;font-size:18px;font-weight:700}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btns{display:grid;gap:10px;margin-top:14px}
+.hint{font-size:13px;color:var(--soft);margin-top:12px}
+/* toc */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.tile{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;background:var(--chip);color:var(--ink);text-decoration:none;min-height:52px;border:1.5px solid var(--line);font-size:16px;font-weight:700;line-height:1.25}
+.tile .ico{color:var(--red)}
+.dtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.dtile{display:flex;flex-direction:column;justify-content:center;padding:8px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--page);color:var(--ink);text-decoration:none;min-height:84px;text-align:center;line-height:1.25}
+.dtile b{font-size:19px;color:var(--red)}.dtile i{font-style:normal;font-size:12px;color:var(--soft)}.dtile span{font-size:14px;font-weight:700;margin-top:3px}
+/* checklist */
+ul.ck{list-style:none;margin:0;padding:0}
+ul.ck li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.35}
+ul.ck li:last-child{border-bottom:0}
+ul.ck.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+ul.ck.two li:nth-last-child(2):nth-child(odd){border-bottom:0}
+ul.ck input{appearance:none;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;flex:none;margin:0;cursor:pointer;display:grid;place-content:center;background:var(--page)}
+ul.ck input:checked{background:var(--teal)}
+ul.ck input:checked::after{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+ul.ck input:checked+label{color:var(--soft);text-decoration:line-through}
+ul.ck label{cursor:pointer}
+ul.ck small{display:block;color:var(--soft);font-size:13px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:400}
+td.n{text-align:right;white-space:nowrap}
+/* weather */
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.wx div{background:var(--chip);border-radius:14px;padding:8px 4px;text-align:center}
+.wx b{display:block;font-size:21px;color:var(--red);white-space:nowrap}.wx span{font-size:13px;color:var(--soft)}
+.therm{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.bar .tr{position:relative;height:22px;background:var(--line);border-radius:11px}
+.bar .tr i{position:absolute;top:0;bottom:0;border-radius:11px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--red))}
+.bar .tr em{position:absolute;top:0;font-style:normal;font-size:13px;white-space:nowrap;color:#fff;padding:0 7px;line-height:22px}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);padding-left:4.2em;margin-top:4px}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.layers div{text-align:center;font-size:13px;line-height:1.25}
+.layers svg{width:100%;height:58px}
+/* flow */
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--page)}
+.step .no{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;color:#fff;font-size:20px;font-weight:700}
+.step b{font-size:17px}.step p{margin:1px 0 0;font-size:14px;color:var(--soft);line-height:1.35}
+.doc{display:inline-block;margin-top:3px;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;color:#fff;white-space:nowrap}
+.pp{background:var(--teal)}.tb{background:var(--red)}
+.arrow{text-align:center;color:var(--soft);font-size:14px;line-height:1.6}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.legend div{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:var(--chip);font-size:14px}
+.nolist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.nolist div{display:flex;gap:6px;align-items:center;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--red) 10%,var(--page));font-size:14px;line-height:1.3}
+.nolist .ico{color:var(--red);width:18px;height:18px}
+/* day */
+.dhead{display:flex;align-items:center;gap:10px}
+.dnum{flex:none;width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;line-height:1.05}
+.dnum b{font-size:23px}.dnum span{font-size:11px}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.fig{background:var(--chip);border-radius:16px;margin:6px 0;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.route{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.route{animation:none}}
+.tl{list-style:none;margin:4px 0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;border-left:2.5px dotted var(--line)}
+.tl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;padding:3px 0;align-items:center}
+.tl .dot{width:36px;height:36px;border-radius:50%;background:var(--page);border:2px solid var(--teal);display:grid;place-content:center;color:var(--teal)}
+.tl .dot .ico{width:19px;height:19px}
+.tl .dot.car{border-color:var(--soft);color:var(--soft)}.tl .dot.spot{border-color:var(--red);color:var(--red)}
+.tl b{font-size:17px;line-height:1.3}.tl p{margin:0;font-size:13px;color:var(--soft);line-height:1.3}
+.tl .t{font-size:13px;color:var(--teal);font-weight:700;margin-right:5px;white-space:nowrap}
+.walk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.walk .ft{display:flex;gap:3px}.walk .ft i{width:13px;height:13px;border-radius:50%;background:var(--line)}.walk .ft i.on{background:var(--gold)}
+.tips{padding-left:1.1em;margin:0}.tips li{margin:5px 0;font-size:16px;line-height:1.45}
+.dgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.dgrid a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--page);color:var(--ink);text-decoration:none;line-height:1.15}
+.dgrid a b{font-size:16px}.dgrid a i{font-style:normal;font-size:11px;color:var(--soft)}
+.dgrid a.cur{background:var(--red);border-color:var(--red);color:#fff}.dgrid a.cur i{color:#fff}
+.cta{margin-top:10px;padding:10px;border-radius:16px;background:var(--chip)}
+.cta p{margin:0 0 6px;font-size:13px;color:var(--soft);text-align:center}
+.cta .btn{min-height:46px;font-size:16px;margin-top:8px}
+a.tel{color:var(--teal);white-space:nowrap}
+/* print (PDF) */
+@media print{
+ @page{size:390px 844px;margin:0}
+ body{overflow:visible;background:var(--page)}
+ .book{max-width:none;height:auto}
+ .sc{display:flex!important;height:844px;break-after:page;padding-top:0}
+ .sc:last-child{break-after:auto}
+ .route{animation:none;stroke-dasharray:none}
+ .body{overflow:hidden}
+}
+</style>
+</head>
+<body>
+<main class="book" id="book"></main>
+<script>
+{
+const I={
+plane:'<path d="M2 16l20-7-3-2-7 2-5-5-2 1 3 6-4 1-2-2-1 1z"/><path d="M3 21h18"/>',
+bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',
+boat:'<path d="M3 15h18l-3 4H6z"/><path d="M12 15V4l6 9"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1"/>',
+leaf:'<path d="M12 21V11"/><path d="M12 11c-6 0-8-5-8-8 5 0 8 3 8 8zm0 0c0-5 3-8 8-8 0 3-2 8-8 8z"/>',
+spot:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+bed:'<path d="M3 18V7M3 13h18v5M21 18v-3"/><path d="M7 13v-3h7a4 4 0 014 3"/><circle cx="6" cy="10" r="1.3"/>',
+food:'<path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4"/>',
+id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-2 5-2 6 0M14 10h4M14 13h3"/>',
+money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v.01M18 15v.01"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9 8l6 8"/>',
+shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+bag:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 016 0v2M4 12h16"/>',
+suit:'<rect x="5" y="6" width="14" height="14" rx="2"/><path d="M9 6V3h6v3M9 10v7M15 10v7M8 20v1M16 20v1"/>',
+pole:'<path d="M14 3l-6 18M13 6h3M8 21h3"/><path d="M15 3l1-1"/>',
+cloud:'<path d="M7 18a4 4 0 010-8 6 6 0 0111.5 1.5A3.5 3.5 0 0118 18z"/><path d="M9 21l1-2M14 21l1-2"/>',
+coat:'<path d="M8 3l4 3 4-3 4 4-2 3v11H6V10L4 7z"/><path d="M12 6v15"/>',
+warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
+map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+call:'<path d="M5 3h4l2 5-3 2a11 11 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M9 12l2-5 4 3 3 1M11 7l-3 2-1 3"/>',
+crab:'<ellipse cx="12" cy="14" rx="6" ry="4"/><path d="M6 13l-3-4 2-3M18 13l3-4-2-3M7 17l-3 2M17 17l3 2M10 10V8M14 10V8"/>',
+temple:'<path d="M3 9h18L12 4zM5 9v10M19 9v10M3 19h18M9 13h6v6H9z"/>',
+camera:'<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l2-3h4l2 3"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
+moon:'<path d="M20 14A8 8 0 1110 4a6 6 0 0010 10z"/>'
+};
+const ic=(n,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+const S='fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const leaves=(arr)=>arr.map(([x,y,r,s])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 -20 L5 -8 L16 -12 L10 0 L18 6 L5 6 L3 18 L0 10 L-3 18 L-5 6 L-18 6 L-10 0 L-16 -12 L-5 -8 Z" ${S}/><path d="M0 10v14" ${S}/></g>`).join('');
+const gink=(arr)=>arr.map(([x,y,r,s])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 16 C-18 0 -16 -16 0 -14 C16 -16 18 0 0 16Z M0 -14 V-4" ${S}/><path d="M0 16v10" ${S}/></g>`).join('');
+const ART={
+sh:`<svg viewBox="0 0 400 400" ${S}><path d="M200 20v60"/><circle cx="200" cy="110" r="30"/><path d="M185 140l-25 120M215 140l25 120M200 140v120"/><circle cx="200" cy="230" r="20"/><path d="M150 300l20-60h60l20 60"/><circle cx="200" cy="290" r="14"/><path d="M40 360h320"/><path d="M60 360v-90h40v90M300 360v-120h36v120M110 360v-60h30v60M260 360v-70h28v70"/><path d="M40 60l90 30-20 6M110 96l-50 20"/>${leaves([[340,80,15,1.3],[60,200,-20,1]])}</svg>`,
+hz:`<svg viewBox="0 0 400 400" ${S}><path d="M20 300c40-10 80 10 120 0s80-10 120 0 80 10 120 0"/><path d="M20 330c40-10 80 10 120 0s80-10 120 0 80 10 120 0"/>${[110,200,290].map(x=>`<g transform="translate(${x} 0)"><path d="M-14 290v-40h28v40"/><circle cx="0" cy="232" r="16"/><path d="M-20 214h40l-20-24z"/><path d="M0 190v-10"/></g>`).join('')}<path d="M30 40c30 60 10 120 30 170M30 40c40 50 60 90 50 150M30 40c50 40 80 60 90 110"/>${leaves([[330,80,10,1.4],[360,170,-30,1],[260,60,40,.9]])}</svg>`,
+tm:`<svg viewBox="0 0 400 400" ${S}><path d="M180 360c10-60 0-120 10-180M220 360c-10-60 0-120-10-180"/><path d="M190 180c-60-10-120-40-130-90M210 180c50-20 110-50 120-110M200 170V60M190 120c-30-20-60-30-80-60M210 120c30-10 50-30 70-60"/><path d="M60 90c-20 0-30 20-10 30M330 70c20 0 30 20 10 30"/>${gink([[90,60,-20,1.3],[150,40,10,1.1],[260,40,-10,1.2],[330,110,20,1],[60,150,15,1],[300,180,-15,1.1],[120,250,30,.9],[290,260,-25,.9]])}<path d="M20 360h360"/></svg>`,
+wz:`<svg viewBox="0 0 400 400" ${S}><path d="M60 260c40-90 240-90 280 0"/><path d="M90 260c30-60 190-60 220 0"/><path d="M40 260h320"/><path d="M20 120h80v80H20zM20 120l40-30 40 30M300 120h80v80h-80zM300 120l40-30 40 30"/><path d="M40 150h16v20H40M330 150h16v20h-16"/><path d="M20 300c40-10 80 10 120 0s80-10 120 0 80 10 120 0"/><path d="M130 340h120l-14 18H144z"/><path d="M250 340l40-30"/>${gink([[200,90,0,1.3]])}</svg>`,
+sz:`<svg viewBox="0 0 400 400" ${S}><circle cx="200" cy="170" r="110"/><circle cx="200" cy="170" r="96"/><path d="M200 74v192M104 170h192M132 102l136 136M268 102L132 238"/><circle cx="200" cy="170" r="30"/><path d="M40 330c40-10 80 10 120 0s80-10 120 0 80 10 120 0"/><path d="M120 300h110l-14 18H134zM226 300l30-36"/>${leaves([[60,60,-15,1.3],[350,60,25,1.2],[340,260,0,1]])}</svg>`,
+tp:`<svg viewBox="0 0 400 400" ${S}><path d="M200 30v30"/>${[0,1,2,3,4].map(i=>`<path d="M${150-i*8} ${80+i*44}h${100+i*16}l-${12+i*2} -18h-${76+i*12}z"/><path d="M${165-i*6} ${80+i*44}v26M${235+i*6} ${80+i*44}v26"/>`).join('')}<path d="M110 300h180"/><path d="M20 360h60v-50h30v50h40v-80h30v80h50v-60h30v60h110"/>${leaves([[50,80,-20,1.5],[340,90,20,1.4],[70,200,30,1.1],[340,220,-10,1.2]])}</svg>`,
+xc:`<svg viewBox="0 0 400 400" ${S}><path d="M40 270c50-110 270-110 320 0"/><path d="M70 270c40-80 220-80 260 0"/><path d="M30 270h340"/><path d="M160 196h80"/><path d="M20 310c40-10 80 10 120 0s80-10 120 0 80 10 120 0"/><path d="M220 90l90-30 30 10-70 30 10 30-14 4-16-24-30 12"/><path d="M40 150h60v80H40zM40 150l30-24 30 24"/></svg>`,
+cover:`<svg viewBox="0 0 400 260" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde7c8"/><stop offset="1" stop-color="#fff6ea"/></linearGradient></defs><rect width="400" height="260" rx="28" fill="url(#sk)"/><circle cx="320" cy="62" r="30" fill="#f6c25b"/><path d="M0 170c60-60 120-70 190-30s140 0 210-40v160H0z" fill="#e9b59c"/><path d="M0 190c80-40 140-40 210-10s130 10 190-20v100H0z" fill="#d47a5c"/><path d="M0 216h400v44H0z" fill="#7fb7b0"/><path d="M0 222c40-6 80 6 120 0s80-6 120 0 80 6 120 0 30-4 40-2" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M110 216c20-56 140-56 160 0" stroke="#5a4a42" stroke-width="7" fill="none"/><path d="M110 216h160" stroke="#5a4a42" stroke-width="5"/><path d="M40 150h46v66H40z" fill="#fff"/><path d="M34 152l29-24 29 24z" fill="#3b4248"/><path d="M300 160h50v56h-50z" fill="#fff"/><path d="M294 162l31-24 31 24z" fill="#3b4248"/><rect x="52" y="172" width="12" height="16" fill="#3b4248"/><rect x="318" y="178" width="12" height="14" fill="#3b4248"/><path d="M160 236h72l-10 12h-52z" fill="#5a4a42"/><path d="M232 236l20-26" stroke="#5a4a42" stroke-width="4"/>${['#c8462e','#d99a1e','#e05a3a','#f2b33d','#c8462e'].map((c,i)=>`<g transform="translate(${[70,150,250,200,360][i]} ${[60,40,90,30,120][i]}) rotate(${i*25}) scale(${[1.2,.9,1,.8,1.1][i]})"><path d="M0 -14 L4 -6 L11 -8 L7 0 L12 4 L4 4 L2 12 L0 7 L-2 12 L-4 4 L-12 4 L-7 0 L-11 -8 L-4 -6 Z" fill="${c}"/></g>`).join('')}<g transform="translate(196 186)"><path d="M0 22 C-26 0 -22 -22 0 -19 C22 -22 26 0 0 22Z" fill="#f2b33d"/><circle cx="-7" cy="-2" r="2.5" fill="#3b4248"/><circle cx="7" cy="-2" r="2.5" fill="#3b4248"/><path d="M-4 6q4 4 8 0" stroke="#3b4248" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-12" cy="4" r="3" fill="#ef8b6b" opacity=".6"/><circle cx="12" cy="4" r="3" fill="#ef8b6b" opacity=".6"/></g></svg>`
+};
+
+
+/* ---------- map ---------- */
+const P={tw:[352,186,'往桃園',3],pvg:[338,60,'浦東機場',0],hsh:[322,80,'飯店',2],xc:[296,92,'新場古鎮',3],sh:[296,46,'上海外灘',3],sz:[186,40,'蘇州',0],bd:[70,62,'八都岕',3],wz:[170,112,'烏鎮',0],hz:[126,170,'杭州西湖',0],la:[78,184,'臨安',2],tm:[34,160,'天目山',1]};
+const lab=(k,on)=>{const[x,y,t,pos]=P[k];const a=pos===3?'end':pos===2?'start':'middle';const ly=pos===0?y-11:pos===1?y+20:y+5;const lx=pos===3?x-10:pos===2?x+9:x;return `<circle cx="${x}" cy="${y}" r="${on?6:4}" fill="${on?'var(--red)':'var(--page)'}" stroke="${on?'var(--red)':'var(--soft)'}" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${a}" font-size="${on?14:12}" fill="${on?'var(--ink)':'var(--soft)'}" font-weight="${on?700:400}" paint-order="stroke" stroke="var(--chip)" stroke-width="4">${t}</text>`};
+const map=(route,all)=>{
+  const keys=Object.keys(P).filter(k=>k!=='tw');let path='';
+  const legs=all?[['tw','pvg','hsh'],['hsh','hz','la'],['la','tm','bd','wz'],['wz','sz'],['sz','sh','hsh'],['hsh','xc','pvg','tw']]:[route];
+  const cols=['#c8462e','#d99a1e','#2f7f7a','#8c5bb0','#d0663b','#4f7fb8'];
+  legs.forEach((r,j)=>{let d='';r.forEach((k,i)=>{const[x,y]=P[k];if(!i){d+=`M${x} ${y}`}else{const[px,py]=P[r[i-1]];const mx=(px+x)/2+(py-y)*.18,my=(py+y)/2+(x-px)*.18;d+=` Q${mx} ${my} ${x} ${y}`}});
+    path+=`<path class="route" d="${d}" fill="none" stroke="${all?cols[j]:'var(--red)'}" stroke-width="${all?2.5:3.5}" stroke-linecap="round"/>`});
+  const on=new Set(all?keys:route);
+  return `<svg viewBox="0 0 370 210" role="img" aria-label="路線示意圖"><ellipse cx="138" cy="50" rx="46" ry="38" fill="color-mix(in srgb,var(--teal) 22%,transparent)"/><text x="134" y="54" text-anchor="middle" font-size="13" fill="var(--teal)">太湖</text><path d="M240 0c30 20 60 30 130 20" stroke="color-mix(in srgb,var(--teal) 40%,transparent)" stroke-width="8" fill="none"/><text x="350" y="14" text-anchor="end" font-size="11" fill="var(--teal)">長江口</text><path d="M362 30v180" stroke="color-mix(in srgb,var(--teal) 30%,transparent)" stroke-width="10"/><text x="10" y="204" font-size="11" fill="var(--soft)">簡易示意，非實際比例</text>${path}${keys.map(k=>lab(k,on.has(k))).join('')}${(all||route.includes('tw'))?lab('tw',true):''}</svg>`};
+
+/* ---------- data ---------- */
+const DAYS=[
+{d:1,date:'12/13',wk:'日',title:'出發！飛向上海',sub:'桃園 ✈ 上海浦東',art:'sh',route:['tw','pvg','hsh'],walk:1,wx:'上海 12°／5°',
+ stops:[['plane','15:30','桃園機場 第二航廈集合','中國國際航空 團體櫃台'],['plane','17:50','CA196 起飛','飛行約 2 小時'],['spot','19:50','抵達上海浦東機場','出關、領行李、上車'],['bed','晚上','入住飯店休息','']],
+ meals:['自理','自理','機上簡餐'],hotel:['上海浦東溫德姆花園酒店','021-20966333'],
+ tips:['晚上 7 點多才落地，<b>晚餐是機上簡餐</b>，可帶點小餅乾。','下機約 5–8°C，<b>外套放隨身包</b>。','行動電源只能放隨身，最多 2 顆。']},
+{d:2,date:'12/14',wk:'一',title:'杭州・九溪紅楓與西湖',sub:'上海 → 杭州（約 2.5 小時）',art:'hz',route:['hsh','hz','la'],walk:3,pole:true,wx:'杭州 11°／4°',
+ stops:[['bus','早上','上海 → 杭州','車程約 2.5 小時'],['leaf','','九溪煙樹 賞紅楓','溪邊步道，落葉鋪路'],['boat','','船遊西湖',''],['spot','','VIP 登三潭印月島','島上園林'],['walk','','長橋・雙頭橋・柳浪聞鶯','湖邊平路散步'],['bed','晚上','入住臨安','']],
+ meals:['飯店','中式合菜','杭州本幫菜'],hotel:['臨安開元名庭酒店','0571-63668668'],
+ tips:['早上車程長，<b>會暈車先吃藥</b>。','九溪步道有石頭、落葉，<b>濕了會滑</b>，可用登山杖。','西湖船上風大，<b>帽子圍巾</b>戴好。','<b>今晚先收好過夜包</b>（明天住烏鎮）。']},
+{d:3,date:'12/15',wk:'二',title:'天目山銀杏・夜宿烏鎮',sub:'臨安 → 天目山 → 湖州 → 烏鎮',art:'tm',route:['la','tm','bd','wz'],walk:3,pole:true,bagNight:true,wx:'天目山 約6°／0°',
+ stops:[['bus','早上','天目山（含景區車）','山區，比平地冷'],['leaf','','大樹王 銀杏巨木','古木步道，石階多'],['bus','','→ 湖州 約 2.5 小時',''],['leaf','','八都岕 十里銀杏長廊','山谷裡上萬棵古銀杏'],['bus','','→ 烏鎮 約 1.5 小時',''],['boat','傍晚','搖櫓船進烏鎮西柵','看水鄉夜景'],['bed','晚上','住烏鎮景區內客棧','']],
+ meals:['飯店','中式合菜','水巷逸風味'],hotel:['烏鎮通安客棧','0573-88731100'],
+ tips:['<b>大行李不進烏鎮，只帶過夜包</b>。','天目山<b>比平地冷 4–5°C</b>，多穿一層。','大樹王石階多，<b>帶登山杖</b>；累了在下方等就好。','坐車約 4 小時以上，水和零食放身邊。','客棧房間小、<b>不能加床</b>；水邊晚上很冷。'],
+ bag:['睡衣、隔天衣物','牙刷牙膏、洗臉用品','每天吃的藥','充電器、行動電源','外套、帽子手套','登山杖']},
+{d:4,date:'12/16',wk:'三',title:'烏鎮早晨・蘇州留園',sub:'烏鎮 → 蘇州（約 1.5 小時）',art:'sz',route:['wz','sz'],walk:2,wx:'蘇州 11°／4°',
+ stops:[['camera','早上','烏鎮西柵慢慢逛','三寸金蓮館・老郵局・靈水居・醬園'],['bus','','→ 蘇州 約 1.5 小時',''],['leaf','','留園賞楓','四大名園之一'],['boat','','搖櫓船遊古運河',''],['walk','傍晚','平江路歷史街區','小橋流水、小店茶館'],['bed','晚上','入住蘇州','']],
+ meals:['客棧','昭明風味','蘇州菜＋大閘蟹'],hotel:['蘇州拉昆塔溫德姆酒店','0512-68718888'],
+ tips:['離開客棧前，<b>過夜包帶上車</b>。','老郵局可買明信片、蓋老郵戳。','園林門檻、台階多，<b>看腳下</b>。','晚餐預計有<b>大閘蟹（公母各一）</b>。']},
+{d:5,date:'12/17',wk:'四',title:'天平山楓林・上海夜景',sub:'蘇州 → 上海（約 2 小時）',art:'tp',route:['sz','sh','hsh'],walk:3,pole:true,wx:'上海 12°／5°',
+ stops:[['leaf','早上','天平山賞楓（含景區車）','滿山紅黃楓葉'],['temple','','寒山寺','「夜半鐘聲到客船」'],['bus','','→ 上海 約 2 小時',''],['walk','','新天地・石庫門','老房子街區'],['food','','城隍廟商圈','老字號點心'],['boat','晚上','船遊黃浦江','外灘夜景'],['bed','晚上','入住浦東飯店','']],
+ meals:['飯店','川菜風味','上海菜風味'],hotel:['上海浦東溫德姆花園酒店','021-20966333'],
+ tips:['天平山坡道石階多，<b>可帶登山杖</b>。','城隍廟人多，<b>包包背前面</b>。','黃浦江上風冷，<b>帽子手套戴上</b>。','<b>今晚收好行李</b>，明天中午搭機。']},
+{d:6,date:'12/18',wk:'五',title:'新場古鎮・回家',sub:'新場古鎮 → 浦東機場 ✈ 桃園',art:'xc',route:['hsh','xc','pvg','tw'],walk:1,wx:'上海 12°／5°',
+ stops:[['walk','早上','新場古鎮','800 年的鹽業水鄉小鎮'],['bus','','→ 浦東機場','辦登機'],['plane','12:00','CA195 起飛',''],['home','14:00','抵達桃園機場','']],
+ meals:['飯店','機上餐','自理'],hotel:['溫暖的家',''],
+ tips:['12:00 的飛機，<b>早上較早出門</b>。','<b>肉乾、香腸、肉鬆等肉製品不能帶回台灣</b>，新鮮蔬果也不行。','<b>機上餐吃剩的不要帶下飛機</b>。','過關看「過海關小抄」：大陸用台胞證、台灣用護照。']}
+];
+const CARRY=[['證件夾','護照・台胞證'],['錢包','人民幣・卡'],['手機＋充電線',''],['行動電源','最多 2 顆'],['每天吃的藥','＋暈車藥'],['保暖外套','下機就穿'],['帽子圍巾手套',''],['折疊傘',''],['保溫杯',''],['面紙・濕紙巾',''],['口罩',''],['護唇膏・護手霜',''],['眼鏡・老花眼鏡',''],['小零食','長車程用']];
+const BIG=[['發熱衣 3–4 件',''],['毛衣／刷毛 2 件',''],['長褲 3 件',''],['厚襪子 6 雙',''],['貼身衣物 6 套',''],['睡衣',''],['好走鞋或拖鞋',''],['牙刷牙膏洗臉','飯店多不提供'],['洗髮沐浴小瓶',''],['乳液・面霜','暖氣很乾'],['暖暖包',''],['伸縮登山杖','只能託運'],['萬用轉接頭','選帶'],['塑膠袋・收納袋',''],['摺疊小袋子','Day 3 過夜包']];
+const HOT=[['12/13、12/17','上海浦東溫德姆花園酒店','021-20966333'],['12/14','臨安開元名庭酒店','0571-63668668'],['12/15','烏鎮通安客棧','0573-88731100'],['12/16','蘇州拉昆塔溫德姆酒店','0512-68718888']];
+const tel=n=>`<a class="tel" href="tel:+86${n.replace(/-/g,'').slice(1)}">${n}</a>`;
+let ckn=0;
+const ck=(items,two)=>`<ul class="ck${two?' two':''}">${items.map(it=>{const[a,b]=Array.isArray(it)?it:[it,''];const id='c'+(ckn++);return `<li><input type="checkbox" id="${id}"><label for="${id}">${a}${b?`<small>${b}</small>`:''}</label></li>`}).join('')}</ul>`;
+
+/* ---------- screens ---------- */
+const SC=[];
+const add=(id,label,html,o={})=>SC.push({id,label,html,...o});
+
+add('cover','',`<div class="cover"><p class="sub">隨身旅遊小書</p><h1>秋意江南<br>賞楓・銀杏・品蟹</h1><p class="date">2026・12/13（日）– 12/18（五）・6 天</p><div class="art">${ART.cover}</div><p class="sub" style="margin-top:8px">上海・杭州・湖州・烏鎮・蘇州</p><div class="btns"><a class="btn" href="#toc">${ic('list')} 打開目錄</a><a class="btn alt" href="#before">${ic('warn')} 先看出發前必做</a></div><p class="hint">左右滑動，或按下方按鈕翻頁</p></div>`,{nobar:true});
+
+add('toc','目錄',`<h2>目錄</h2><p class="sub">點一下就翻到那一頁</p>
+<div class="dtiles">${DAYS.map(x=>`<a class="dtile" href="#day${x.d}"><b>Day ${x.d}</b><i>${x.date}（${x.wk}）</i><span>${x.title.split('・')[0].replace('！飛向上海','')}</span></a>`).join('')}</div>
+<div class="tiles" style="margin-top:12px">
+<a class="tile" href="#before">${ic('warn')}出發前必做</a><a class="tile" href="#weather">${ic('cloud')}天氣・穿搭</a>
+<a class="tile" href="#pack">${ic('suit')}行李清單</a><a class="tile" href="#customs">${ic('id')}過海關小抄</a>
+<a class="tile" href="#map">${ic('map')}路線地圖</a><a class="tile" href="#money">${ic('money')}錢・小費</a>
+<a class="tile" href="#contact">${ic('call')}聯絡電話</a><a class="tile" href="#cover">${ic('home')}封面</a></div>`);
+
+add('before','出發前 1/2',`<h2>出發前，在台灣先確認</h2><p class="sub">做完就打勾，手機會記住</p>
+<div class="card hl"><div class="row">${ic('plane')}<div><div class="big">12/13（日）15:30 集合</div>桃園機場 <b>第二航廈</b><br>中國國際航空 團體櫃台</div></div></div>
+<h3>${ic('id')}證件</h3>${ck([['護照效期到 2027/6/18 以後','要有 6 個月以上'],['台胞證（卡式）在效期內',''],['兩本證件放同一個證件夾','隨身帶，不放託運']])}
+<h3>${ic('money')}錢</h3>${ck([['團費尾款已付清',''],['小費 NT$1,800 現金','裝信封，交給領隊'],['換一些人民幣現金','付小費、足浴、零食']])}`);
+
+add('before2','出發前 2/2',`<h3 style="margin-top:4px">${ic('phone')}手機</h3>${ck([['申辦漫遊或大陸可用上網卡','LINE、Google 才能用'],['手機清出照片空間','']])}
+<h3>${ic('shield')}保險・藥</h3>${ck([['自己加保旅平險＋海外突發疾病','團險醫療只有 20 萬'],['平常吃的藥多帶 2 天','放隨身包'],['暈車藥、腸胃藥、感冒藥','']])}
+<h3>${ic('suit')}行李規定</h3>${ck([['問旅行社託運限重幾公斤',''],['行動電源最多 2 顆、只放隨身','機上不能充電'],['登山杖放託運行李箱','不能帶上客艙']])}
+<div class="card"><div class="row">${ic('ban')}<div><b>不要帶</b>：政治敏感書刊、新鮮水果、肉類食品</div></div></div>`);
+
+const TH=[['上海',5,12],['蘇州',4,11],['杭州',4,11],['烏鎮',3,10],['天目山',0,6],['台中',15,23]];
+const pct=v=>(v+2)/28*100;
+add('weather','天氣 1/2',`<h2>12 月中的江南：濕冷</h2><p class="sub">推估值，出發前 3 天再看一次預報</p>
+<div class="wx"><div><b>4–12°</b><span>平地氣溫</span></div><div><b>約70%</b><span>濕度</span></div><div><b>16:55</b><span>天黑</span></div></div>
+<h3>${ic('sun')}各地溫度（推估）</h3>
+<div class="card"><div class="therm">${TH.map(([c,a,b],i)=>`<div class="bar"><span>${c}</span><div class="tr"><i style="left:${pct(a)}%;width:${pct(b)-pct(a)}%;${i===5?'opacity:.4':''}"></i><em style="left:${pct(a)}%;${i===5?'color:var(--ink)':''}">${a}°–${b}°</em></div></div>`).join('')}</div><div class="scale"><span>-2°</span><span>12°</span><span>26°</span></div></div>
+<div class="card hl"><b>比台中冷 10 度左右</b>，加上濕氣重、水邊風大，體感更冷。</div>`);
+
+add('weather2','天氣 2/2',`<h3 style="margin-top:4px">${ic('coat')}洋蔥式穿法</h3>
+<div class="card"><div class="layers">${[['發熱衣','M6 18l8-6h20l8 6-5 6v34H11V24z'],['毛衣刷毛','M6 18l8-6h20l8 6-5 6v34H11V24zM14 30h20M14 38h20'],['羽絨外套','M4 18l9-8h22l9 8-4 8v34H8V26zM24 10v50M10 34h8M30 34h8'],['帽子圍巾','M10 30a14 14 0 0128 0zM8 30h32M14 40h20v6H14zM20 46v12']].map(([t,d])=>`<div><svg viewBox="0 0 48 64"><path d="${d}" fill="color-mix(in srgb,var(--gold) 35%,transparent)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>${t}</div>`).join('')}</div><p class="note">車上、室內有暖氣，一層層好穿脫；暖氣乾，記得擦乳液。</p></div>
+<h3>${ic('map')}要去的地方</h3>
+<table><tr><th>地方</th><th>地形</th><th>注意</th></tr><tr><td>天目山</td><td>山區步道</td><td>最冷、石階多</td></tr><tr><td>九溪・天平山</td><td>溪谷山坡</td><td>落葉石頭滑</td></tr><tr><td>烏鎮・新場</td><td>水鄉古鎮</td><td>風大、石板路</td></tr><tr><td>西湖・黃浦江</td><td>坐船</td><td>風很冷</td></tr></table>
+<div class="card"><div class="row">${ic('pole')}<div><b>建議帶 1 支伸縮登山杖</b><br><span class="note">Day 2、3、5 有坡道和石階，下坡比較穩。鞋子要好走、防滑，不穿新鞋。</span></div></div></div>`);
+
+add('pack','行李 1/3',`<h2>隨身包</h2><p class="sub">帶上飛機、每天背著</p><div class="card">${ck(CARRY,true)}</div>`);
+add('pack2','行李 2/3',`<h2>大行李箱（託運）</h2><p class="sub">依「濕冷・山區・水鄉」準備</p><div class="card">${ck(BIG,true)}</div>`);
+add('pack3','行李 3/3',`<h2>Day 3 過夜包</h2><p class="sub">住烏鎮那晚，大行李不進景區；12/14 晚上先收好</p><div class="card hl">${ck(DAYS[2].bag,true)}</div>
+<h3>${ic('suit')}隨身還是託運？</h3><table><tr><th>東西</th><th>隨身</th><th>託運</th></tr><tr><td>行動電源</td><td>可以</td><td>✕</td></tr><tr><td>登山杖</td><td>✕</td><td>可以</td></tr><tr><td>液體超過 100ml</td><td>✕</td><td>可以</td></tr><tr><td>藥品</td><td>建議</td><td>可以</td></tr></table>`);
+
+add('customs','海關 1/2',`<h2>過海關小抄</h2>
+<div class="legend"><div><span class="doc pp">護照</span>進出台灣</div><div><span class="doc tb">台胞證</span>進出大陸</div></div>
+<h3>${ic('plane')}去程 12/13</h3>
+<div class="step"><span class="no pp">1</span><div><b>桃園 出境</b><p>報到託運 → 安檢 → 查驗</p><span class="doc pp">拿護照</span></div></div>
+<div class="arrow">↓ 飛行約 2 小時</div>
+<div class="step"><span class="no tb">2</span><div><b>浦東 入境</b><p>可能按指紋、拍照 → 領行李 → 海關</p><span class="doc tb">拿台胞證</span></div></div>
+<h3>${ic('home')}回程 12/18</h3>
+<div class="step"><span class="no tb">3</span><div><b>浦東 出境</b><p>報到託運 → 查驗 → 安檢（行動電源查很嚴）</p><span class="doc tb">拿台胞證</span></div></div>
+<div class="arrow">↓ 飛行約 2 小時</div>
+<div class="step"><span class="no pp">4</span><div><b>桃園 入境</b><p>查驗 → 領行李 → 海關走綠線</p><span class="doc pp">拿護照</span></div></div>`);
+add('customs2','海關 2/2',`<h2>回台灣不能帶</h2>
+<div class="card hl"><b>豬肉製品：第 1 次罰 20 萬，第 2 次罰 100 萬</b>
+<div class="nolist" style="margin-top:8px">${['肉乾・肉鬆','香腸・火腿腸','含肉月餅糕點','肉包・水餃','機上餐剩的','新鮮蔬果'].map(t=>`<div>${ic('ban')}${t}</div>`).join('')}</div>
+<p class="note">買零食先看成分。不小心帶了，入境前丟棄置箱或主動申報。</p></div>
+<h3>${ic('warn')}小提醒</h3><div class="card"><ul class="tips"><li>證件放<b>同一個證件夾</b>，過完關馬上收好。</li><li>過關後<b>在出口等領隊</b>。</li><li>排隊時不拍照、不講電話。</li><li>不幫陌生人提行李、帶東西。</li></ul></div>`);
+
+add('map','路線地圖',`<h2>六天路線一張圖</h2><p class="sub">顏色＝不同天，點日期看細節</p><div class="fig">${map(null,true)}</div>
+<table><tr><th>天</th><th>路線</th></tr>${DAYS.map(x=>`<tr><td><a class="tel" href="#day${x.d}">D${x.d}</a></td><td>${x.sub.replace(/（.*）/,'')}</td></tr>`).join('')}</table>`);
+
+DAYS.forEach(x=>{
+  const walk=`<div class="walk">${ic('walk')} 走路量 <span class="ft">${[1,2,3].map(i=>`<i class="${i<=x.walk?'on':''}"></i>`).join('')}</span> ${['輕鬆','普通','較多'][x.walk-1]}</div>`;
+  add('day'+x.d,`Day ${x.d}・行程`,`<div class="dhead"><div class="dnum"><b>D${x.d}</b><span>${x.date}（${x.wk}）</span></div><div><h2>${x.title}</h2><p class="sub">${x.sub}</p></div></div>
+<div class="meta"><span class="tag t">${x.wx}</span>${x.pole?'<span class="tag g">帶登山杖</span>':''}${x.bagNight?'<span class="tag r">過夜包</span>':''}${walk}</div>
+<div class="fig">${map(x.route)}</div>
+<ul class="tl">${x.stops.map(([i,t,n,p])=>`<li><span class="dot ${i==='bus'?'car':(['leaf','camera','temple'].includes(i))?'spot':''}">${ic(i)}</span><div><b>${t?`<span class="t">${t}</span>`:''}${n}</b>${p?`<p>${p}</p>`:''}</div></li>`).join('')}</ul>`,{day:x.d,art:x.art});
+  add('day'+x.d+'b',`Day ${x.d}・注意`,`<h2>Day ${x.d} 要注意</h2><p class="sub">${x.date}（${x.wk}）${x.title}</p>
+<div class="card hl"><ul class="tips">${x.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+${x.bag?`<p class="note" style="text-align:center">過夜包清單在「行李 3/3」<a class="tel" href="#pack3">點這裡</a></p>`:''}
+<h3>${ic('food')}吃・住</h3>
+<table><tr><th>早餐</th><th>午餐</th><th>晚餐</th></tr><tr>${x.meals.map(m=>`<td>${m}</td>`).join('')}</tr></table>
+<div class="card"><div class="row">${ic('bed')}<div><b>${x.hotel[0]}</b>${x.hotel[1]?`<br>${tel(x.hotel[1])}`:''}</div></div></div>
+<p class="note">餐食與順序依領隊現場安排為準；楓葉銀杏顏色看天氣。</p>
+<div class="cta"><p>看其他天的行程</p><div class="dgrid">${DAYS.map(y=>`<a href="#day${y.d}" class="${y.d===x.d?'cur':''}"><b>D${y.d}</b><i>${y.date}</i></a>`).join('')}</div><a class="btn" href="#toc">${ic('list')} 回目錄</a></div>`,{day:x.d,art:x.art});
+});
+
+add('money','錢・小費',`<h2>錢・小費小抄</h2>
+<table><tr><th>項目</th><th>金額</th><th>說明</th></tr>
+<tr><td>領隊導遊司機小費</td><td class="n">NT$1,800</td><td>出發後交領隊</td></tr>
+<tr><td>足浴（自費，可不參加）</td><td class="n">RMB 168</td><td>60 分鐘</td></tr>
+<tr><td>足浴小費</td><td class="n">RMB 10</td><td>給按摩師</td></tr>
+<tr><td>行李小費</td><td class="n">RMB 5–10</td><td>飯店行李員</td></tr>
+<tr><td>床頭小費</td><td class="n">RMB 5–10</td><td>每晚，共 5 晚</td></tr></table>
+<div class="card"><div class="row">${ic('food')}<div><b>團費已包含</b><br><span class="note">機票、飯店、行程內餐食、門票、遊覽車、每天一瓶水。全程<b>不進購物站</b>。</span></div></div></div>
+<div class="card"><div class="row">${ic('money')}<div><b>付款</b><br><span class="note">大陸多用支付寶、微信支付；另帶一些人民幣現金給小費。</span></div></div></div>`);
+
+add('contact','聯絡電話',`<h2>聯絡電話</h2>
+<div class="card hl"><div class="row">${ic('call')}<div><b>隨團 鄭錦鶴</b><br><a class="tel big" href="tel:0977176866">0977-176-866</a></div></div></div>
+<table><tr><td>機場服務 阿福</td><td><a class="tel" href="tel:0963833002">0963-833-002</a></td></tr>
+<tr><td>大陸地接 黃山維景</td><td><a class="tel" href="tel:+865592525711">+86-559-2525711</a></td></tr>
+<tr><td>神采旅行社</td><td><a class="tel" href="tel:0423238298">04-23238298</a></td></tr></table>
+<h3>${ic('bed')}飯店</h3>
+<table>${HOT.map(h=>`<tr><td>${h[0]}<br><b>${h[1]}</b></td><td>${tel(h[2])}</td></tr>`).join('')}</table>
+<p class="note">大陸緊急電話：報警 110、救護車 120。</p>`);
+
+/* ---------- render ---------- */
+const N=SC.length;
+const book=document.getElementById('book');
+book.innerHTML=SC.map((s,i)=>{
+  const prev=SC[i-1],next=SC[i+1];
+  const chips=s.day?`<nav class="chips" aria-label="切換日期">${DAYS.map(y=>`<a href="#day${y.d}" class="${y.d===s.day?'cur':''}">D${y.d}</a>`).join('')}</nav>`:'';
+  const top=s.nobar?'':`<header class="top"><a class="tbtn" href="#toc">${ic('list')} 目錄</a><span class="lbl">${s.label}　${i+1}/${N}</span></header>${chips}`;
+  const bot=`<footer class="bot"><a href="#${prev?prev.id:''}" class="${prev?'':'ghost'}">‹ 上一頁</a><a class="home" href="#toc">回目錄</a><a href="#${next?next.id:''}" class="nx ${next?'':'ghost'}">下一頁 ›</a></footer>`;
+  return `<section class="sc" id="${s.id}" data-i="${i}">${top}<div class="body">${s.html}</div>${bot}</section>`;
+}).join('');
+
+/* checklists remembered */
+let store={};try{store=JSON.parse(localStorage.getItem('jn-ck2')||'{}')}catch(e){}
+book.querySelectorAll('ul.ck input').forEach(el=>{el.checked=!!store[el.id];el.addEventListener('change',()=>{store[el.id]=el.checked;try{localStorage.setItem('jn-ck2',JSON.stringify(store))}catch(e){}})});
+
+/* routing */
+let cur=0;
+const show=()=>{const h=(location.hash||'#cover').slice(1);let i=SC.findIndex(s=>s.id===h);if(i<0)i=0;cur=i;book.querySelectorAll('.sc').forEach((p,j)=>p.classList.toggle('on',j===i));const b=book.querySelectorAll('.sc')[i].querySelector('.body');if(b)b.scrollTop=0};
+const go=d=>{const t=SC[cur+d];if(t)location.hash=t.id};
+window.addEventListener('hashchange',show);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let sx=0,sy=0;
+book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
+if(!window.PRINT)show();
+/* offline */
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
